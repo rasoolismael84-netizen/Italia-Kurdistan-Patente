@@ -1,8 +1,11 @@
-/* Server-validated VIP activation and expiry for Kurdistan patente. */
+/* KP-VIP FIXED - ONLY KP + 8 HEX CODE. Old NAME-1M-1234 format is DELETED. */
 (function () {
   'use strict';
   var cfg = window.KP_SUPABASE_CONFIG;
-  if (!window.supabase || !cfg || !cfg.url || !cfg.publishableKey) return;
+  if (!window.supabase || !cfg || !cfg.url || !cfg.publishableKey) {
+    console.warn('KP-VIP: supabase-config.js not loaded before kp-vip.js');
+    return;
+  }
   var db = window.kpSupabaseClient || (window.kpSupabaseClient = window.supabase.createClient(cfg.url, cfg.publishableKey));
 
   async function ensureSession() {
@@ -30,7 +33,6 @@
       if (typeof window.vipShowGate === 'function') window.vipShowGate();
       return;
     }
-
     var exp = data.expires_at ? new Date(data.expires_at).getTime() : null;
     var left = exp ? Math.max(0, Math.ceil((exp - Date.now()) / 86400000)) : 0;
     var off = offerForDays(left, lifetime);
@@ -47,10 +49,19 @@
     if (typeof window.vipShowActive === 'function') window.vipShowActive(act);
   }
 
+  /* THIS OVERWRITES the old inline vipUnlock() in page4.html.
+     It MUST be loaded AFTER the inline script in page4.html, at the end of <body>. */
   window.vipUnlock = async function () {
     var inp = document.getElementById('vipCodeInput');
     var msg = document.getElementById('vipCodeMsg');
-    var code = (inp ? inp.value : '').trim().toUpperCase();
+    // Normalize: remove spaces and dashes, uppercase. KP-1A2B-3C4D -> KP1A2B3C4D
+    var code = (inp ? inp.value : '').trim().toUpperCase().replace(/[\s\-]/g, '');
+    if (inp) inp.value = code;
+    // OLD format detection - old code is deleted, tell user clearly
+    if (/^[A-Z]+-(1M|2M|3M|6M|1Y|LIFE)-[0-9]{4}$/.test(code)) {
+      if (msg) { msg.style.color = '#f87171'; msg.textContent = 'ئەم کۆدە کۆنە سڕاوەتەوە. کۆدی نوێ بەکاربهێنە (نموونە: KP1A2B3C4D).'; }
+      return;
+    }
     if (!/^KP[0-9A-F]{8}$/.test(code)) {
       if (msg) { msg.style.color = '#f87171'; msg.textContent = 'کۆدی دروست بنووسە (نموونە: KP1A2B3C4D).'; }
       return;
@@ -61,6 +72,8 @@
       var r = await db.rpc('kp_redeem_vip_code', { p_code: code });
       if (r.error) throw r.error;
       var d = r.data || {};
+      // Server may return {ok:false, error:'...'} instead of throwing
+      if (d.ok === false) throw new Error(d.error || d.message || 'کۆدەکە هەڵەیە.');
       var days = Number(d.days || 0);
       var lifetime = !!d.is_lifetime;
       var exp = d.expires_at ? new Date(d.expires_at).getTime() : null;
@@ -89,7 +102,6 @@
       showServerStatus(r.data || {});
     } catch (e) {
       console.warn('VIP server validation is not ready:', e && e.message ? e.message : e);
-      // Fail closed: cached local state is never accepted as proof of VIP access.
       localStorage.removeItem('kpatente_vip_active');
       if (typeof window.vipShowGate === 'function') window.vipShowGate();
     }
