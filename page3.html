@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="ku" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153d36">
+<title>کوردان بۆ کوردان | کۆمەڵگە</title>
+<style>
+:root{--ink:#172b29;--muted:#6b7b78;--green:#176b57;--green2:#e8f4ef;--gold:#e4b85c;--paper:#f5f8f6;--line:#e4ebe7;--white:#fff;--shadow:0 12px 32px rgba(22,54,46,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.wrap{max-width:1080px;margin:auto;padding:18px 16px 42px}
+
+.ad-slot{display:block;position:relative;margin:0 0 18px;border:1px dashed #9ab9aa;border-radius:18px;overflow:hidden;background:linear-gradient(110deg,#edf7f1,#fff8e9);min-height:112px;text-decoration:none;color:var(--ink)}
+.ad-inner{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 19px}
+.ad-copy{min-width:0}.ad-label{display:inline-block;font-size:10px;letter-spacing:.3px;background:#dcece3;color:#27624d;border-radius:20px;padding:3px 9px;margin-bottom:5px}
+.ad-title{font-size:17px;font-weight:800;margin:0 0 3px}.ad-desc{font-size:12px;color:#62756b;margin:0}.ad-cta{flex:none;background:#176b57;color:#fff;border-radius:11px;padding:9px 13px;font-size:12px;font-weight:bold}
+.ad-art{font-size:38px;flex:none;width:58px;height:58px;border-radius:17px;background:#fff;display:grid;place-items:center;box-shadow:0 5px 16px #183d2d10}
+.ad-admin-note{font-size:10px;color:#718078;padding:0 19px 10px}
+@media(max-width:520px){.ad-inner{padding:13px;gap:9px}.ad-title{font-size:14px}.ad-desc{font-size:11px}.ad-art{width:46px;height:46px;font-size:29px}.ad-cta{padding:8px 9px;font-size:11px}}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(145deg,#176b57,#0f4037);display:grid;place-items:center;color:#fff;font-size:23px;box-shadow:0 8px 18px #176b5730}
+.brand h1{font-size:19px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}
+.top-actions{display:flex;gap:8px}.pill{border:1px solid var(--line);background:#fff;border-radius:13px;padding:9px 12px;color:var(--ink);font-size:13px}
+.hero{background:linear-gradient(120deg,#123f36,#1d735d);border-radius:25px;padding:25px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff20;border-radius:50%;left:-55px;top:-95px;box-shadow:0 0 0 25px #ffffff08,0 0 0 50px #ffffff05}
+.hero h2{font-size:25px;margin:0 0 6px;position:relative;z-index:1}.hero p{margin:0;color:#d9eee7;font-size:14px;max-width:650px;position:relative;z-index:1}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;position:relative;z-index:1;flex-wrap:wrap}
+.stats{display:flex;gap:16px;font-size:12px;color:#e3f2ed}.stat b{font-size:17px;display:block;color:white}
+.primary{border:0;background:var(--gold);color:#25342e;padding:11px 16px;border-radius:13px;font-weight:bold}
+.section-title{display:flex;align-items:end;justify-content:space-between;margin:24px 2px 12px;gap:10px}.section-title h3{margin:0;font-size:18px}.section-title small{color:var(--muted)}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cat{border:1px solid var(--line);background:#fff;border-radius:19px;padding:16px;text-align:right;box-shadow:0 4px 14px #183d2d05;transition:.18s}
+.cat:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#b9d8cc}.cat .emoji{width:42px;height:42px;border-radius:14px;background:var(--green2);display:grid;place-items:center;font-size:22px;margin-bottom:10px}.cat b{display:block;font-size:15px}.cat span{font-size:12px;color:var(--muted)}
+.main-grid{display:grid;grid-template-columns:1.45fr .8fr;gap:16px;margin-top:22px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:0 5px 18px #183d2d05}
+.panel h3{margin:0 0 12px;font-size:17px}
+.composer{display:flex;gap:10px;align-items:flex-start}.avatar{width:40px;height:40px;border-radius:50%;background:#e5f1eb;color:var(--green);display:grid;place-items:center;font-weight:bold;flex:none}
+textarea{width:100%;min-height:74px;resize:vertical;border:1px solid var(--line);border-radius:13px;padding:11px;outline:none;background:#fbfdfc}textarea:focus,input:focus,select:focus{border-color:#77ad98;box-shadow:0 0 0 3px #176b5715}
+.composer-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px}.hint{font-size:11px;color:var(--muted)}.post-btn{border:0;background:var(--green);color:white;border-radius:11px;padding:9px 16px;font-weight:bold}
+.feed{display:grid;gap:11px;margin-top:14px}.post{border:1px solid var(--line);border-radius:15px;padding:13px}.post-head{display:flex;align-items:center;gap:9px}.post-head strong{font-size:13px}.post-head small{display:block;color:var(--muted);font-size:11px}.tag{margin-right:auto;background:var(--green2);color:var(--green);font-size:11px;padding:4px 8px;border-radius:20px}.post p{font-size:13px;margin:10px 0}.post-foot{display:flex;gap:14px;color:var(--muted);font-size:11px}
+.side-list{display:grid;gap:10px}.side-item{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:13px}.side-icon{width:35px;height:35px;border-radius:11px;background:#f1f6f3;display:grid;place-items:center;font-size:18px}.side-item b{display:block;font-size:12px}.side-item small{font-size:11px;color:var(--muted)}
+.notice{background:#fff8e9;border:1px solid #f3e2b9;color:#73571c;padding:12px;border-radius:14px;font-size:12px;margin-top:13px}
+.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px}
+.modal-back{position:fixed;inset:0;background:#10231dcc;display:none;align-items:center;justify-content:center;padding:16px;z-index:10}.modal{width:min(480px,100%);background:#fff;border-radius:20px;padding:19px;box-shadow:0 20px 70px #0003}.modal h3{margin:0 0 12px}.modal label{display:block;font-size:12px;margin:10px 0 5px;color:var(--muted)}.modal input,.modal select{width:100%;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:720px){.categories{grid-template-columns:repeat(2,1fr)}.main-grid{grid-template-columns:1fr}.hero{padding:21px}.hero h2{font-size:21px}.top-actions .pill:first-child{display:none}}
+
+/* Shared Kurdistan Patente bottom navigation — same sizing and icon order */
+.unified-strip{
+  position:fixed!important;left:0!important;right:0!important;bottom:0!important;
+  z-index:99999!important;display:flex!important;align-items:center!important;
+  justify-content:space-around!important;gap:3px!important;
+  padding:3px 4px calc(3px + env(safe-area-inset-bottom))!important;
+  min-height:0!important;height:auto!important;box-sizing:border-box!important;
+  background:rgba(0,0,0,.96)!important;border-top:1px solid #fbbf24!important;
+}
+.unified-strip a{
+  flex:1 1 0!important;min-width:0!important;min-height:34px!important;
+  padding:3px 1px!important;margin:0!important;border-radius:8px!important;
+  font-size:15px!important;line-height:1.05!important;gap:2px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;white-space:nowrap!important;overflow:hidden!important;
+  color:#fff!important;text-decoration:none!important;background:transparent!important;
+}
+.unified-strip a span{
+  display:block!important;font-size:8px!important;line-height:1.15!important;
+  font-weight:800!important;max-width:100%!important;
+}
+.unified-strip a.active{background:linear-gradient(135deg,#fbbf24,#f59e0b)!important;color:#000!important}
+body{padding-bottom:calc(44px + env(safe-area-inset-bottom))!important}
+@media(min-width:700px){.unified-strip a{min-height:38px!important}.unified-strip a span{font-size:10px!important}}
+
+
+.clock-weather{display:grid;grid-template-columns:1fr 1.15fr;gap:7px;margin:0 0 9px}
+.cw-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px 9px;box-shadow:0 3px 10px #183d2d05;min-width:0;display:flex;align-items:center;gap:7px;min-height:43px}
+.cw-kicker{font-size:9px;color:var(--muted);font-weight:bold;margin:0;white-space:nowrap}
+.cw-time{font-size:16px;font-weight:900;letter-spacing:.2px;color:var(--green);line-height:1.1;white-space:nowrap}
+.cw-date{font-size:9px;color:var(--muted);margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-weather-line{display:flex;align-items:center;gap:5px;min-width:0}
+.cw-weather-icon{font-size:19px;width:27px;height:27px;border-radius:8px;background:#eef6f1;display:grid;place-items:center;flex:none}
+.cw-temp{font-size:16px;font-weight:900;line-height:1;color:var(--ink);white-space:nowrap}
+.cw-desc{font-size:9px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cw-weather-action{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:0 0 0 auto;min-width:0}
+.cw-btn{border:0;border-radius:8px;background:var(--green2);color:var(--green);font-size:9px;font-weight:bold;padding:5px 6px;white-space:nowrap}
+.cw-extra{font-size:8px;color:var(--muted);text-align:left;white-space:nowrap}
+@media(max-width:520px){.clock-weather{grid-template-columns:.85fr 1.15fr;gap:5px;margin-bottom:7px}.cw-card{padding:5px 6px;gap:5px;min-height:39px;border-radius:10px}.cw-time,.cw-temp{font-size:14px}.cw-kicker{font-size:8px}.cw-date,.cw-desc{font-size:8px}.cw-weather-icon{width:23px;height:23px;font-size:16px}.cw-btn{font-size:8px;padding:4px 5px}.cw-extra{display:none}}
+
+
+/* Modern community chat UI — Supabase-ready, no fake online members */
+.chat-modal{width:min(520px,100%);max-height:min(760px,92dvh);display:flex;flex-direction:column;overflow:hidden;background:#fff;border:1px solid #dcebe5;border-radius:24px;box-shadow:0 24px 80px #10231d40}
+.chat-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:linear-gradient(120deg,#176b57,#278c78);color:#fff}
+.chat-heading{display:flex;align-items:center;gap:11px}.chat-main-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:#ffffff25;font-size:23px}
+.chat-heading h3{margin:0;font-size:17px}.chat-heading p{margin:2px 0 0;color:#e3f5ef;font-size:11px}
+.chat-close{width:34px;height:34px;border:1px solid #ffffff55;border-radius:11px;background:#ffffff18;color:#fff;font-size:17px}
+.chat-presence{padding:12px 16px;background:#f2faf6;border-bottom:1px solid #e1eee7}
+.presence-title{display:flex;align-items:center;gap:7px;font-size:12px;color:#245b49}.live-dot{width:8px;height:8px;border-radius:50%;background:#a6b8af;box-shadow:0 0 0 3px #dcebe3}
+.presence-count{display:flex;align-items:baseline;gap:5px;margin-top:5px;color:#63766d;font-size:11px}.presence-count b{font-size:20px;color:#176b57}
+.online-list{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.online-empty{font-size:11px;color:#788981;background:#fff;border:1px dashed #cbded3;border-radius:10px;padding:7px 9px}
+.chat-messages{margin:12px 14px;padding:13px;min-height:150px;max-height:38vh;overflow:auto;background:linear-gradient(145deg,#f3f8f5,#f7faf9);border:1px solid #e7efea;border-radius:16px;font-size:13px}
+.chat-welcome{padding:11px 12px;background:#fff;border:1px solid #e2ece6;border-radius:13px;color:#53675d}
+.chat-compose{display:flex;gap:8px;padding:0 14px}.chat-compose input{flex:1;min-width:0;border:1px solid #dce8e1;border-radius:13px;padding:12px;background:#fbfdfc;outline:none}.chat-send{border:0;border-radius:13px;padding:0 15px;background:#176b57;color:#fff;font-weight:bold}
+.chat-note{margin:10px 16px 15px;color:#7a8981;font-size:10px}
+@media(max-width:520px){.chat-modal{max-height:92dvh;border-radius:20px}.chat-messages{min-height:130px}.chat-send{padding:0 11px}}
+\n</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="brand"><div class="logo">🤝</div><div><h1>کوردان بۆ کوردان</h1><p>کۆمەڵگەی هاوکاری و پەیوەندی</p></div></div>
+  <div class="top-actions"><button class="pill" type="button" onclick="showRules()">📜 یاساکانی کۆمەڵگە</button><button class="pill" type="button" onclick="showCompose()">＋ پۆستی نوێ</button></div>
+</header>
+
+<section class="clock-weather" aria-label="کاتژمێر و کەشوهەوا">
+  <div class="cw-card">
+    <div class="cw-kicker">🕒 کاتژمێری ئێستا</div>
+    <div class="cw-time" id="kpClock">--:--:--</div>
+    <div class="cw-date" id="kpDate">بارکردنی بەروار...</div>
+  </div>
+  <div class="cw-card">
+    <div class="cw-kicker">🌤️ کەشوهەوای شوێنی تۆ</div>
+    <div class="cw-weather-line">
+      <div class="cw-weather-icon" id="kpWeatherIcon">🌍</div>
+      <div style="min-width:0">
+        <div class="cw-temp" id="kpWeatherTemp">--°</div>
+        <div class="cw-desc" id="kpWeatherDesc">شوێنت دیاری بکە بۆ بینینی کەشوهەوا</div>
+      </div>
+    </div>
+    <div class="cw-weather-action">
+      <button class="cw-btn" type="button" onclick="loadLocalWeather()">📍 کەشوهەوای شوێنی من</button>
+      <span class="cw-extra" id="kpWeatherExtra"></span>
+    </div>
+  </div>
+</section>
+<section class="ad-slot" aria-label="شوێنی ڕیکلام">
+  <div class="ad-inner">
+    <div class="ad-art">📣</div>
+    <div class="ad-copy">
+      <span class="ad-label">ڕیکلام</span>
+      <h2 class="ad-title">شوێنی ڕیکلامی تایبەت</h2>
+      <p class="ad-desc">ڕیکلامی دوکان، کۆمپانیا و خزمەتگوزارییەکان لێرە پیشان دەدرێت.</p>
+    </div>
+    <span class="ad-cta">زانیاری زیاتر</span>
+  </div>
+  <div class="ad-admin-note">ئەم شوێنە بۆ ڕیکلامی بەڕێوەبەرە؛ تەنها بەڕێوەبەر ڕیکلام دادەنێت و دەیگۆڕێت.</div>
+</section>
+
+
+
+
+<section class="hero">
+  <h2>بەیەکەوە، ژیان ئاسانتر دەکەین ❤️</h2>
+  <p>شوێنێک بۆ ناسینی یەکتر، دۆزینەوەی کار و خانوو، پرسیارکردن و یارمەتیدانی کوردان لە هەر شوێنێک.</p>
+  <div class="hero-bottom"><div class="stats"><div class="stat"><b>🤝</b>هاوکاری</div><div class="stat"><b>💼</b>کار و پیشە</div><div class="stat"><b>🏠</b>خانوو</div></div><button class="primary" onclick="showCompose()">بەشداری بکە ←</button></div>
+</section>
+<div class="section-title"><h3>لە چی دەگەڕێیت؟</h3><small>بەشێک هەڵبژێرە</small></div>
+<section class="categories">
+  <button class="cat" onclick="chooseCategory('کار و ئیش')"><div class="emoji">💼</div><b>کار و ئیش</b><span>کار بدۆزەرەوە یان کاریش پێشکەش بکە</span></button>
+  <button class="cat" onclick="chooseCategory('خانوو و کرێ')"><div class="emoji">🏠</div><b>خانوو و کرێ</b><span>خانوو، ژوور و هاوژووری</span></button>
+  <button class="cat" onclick="chooseCategory('هاوکاری و یارمەتی')"><div class="emoji">🫶</div><b>هاوکاری و یارمەتی</b><span>داوای یارمەتی بکە یان یارمەتی بدە</span></button>
+  <button class="cat" onclick="chooseCategory('پرسیار و گفتوگۆ')"><div class="emoji">💬</div><b>پرسیار و گفتوگۆ</b><span>ئەزموون و زانیاری ئاڵوگۆڕ بکە</span></button>
+</section>
+
+<section class="panel" style="margin-top:18px;padding:13px">
+  <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center">
+    <input id="communitySearch" type="search" placeholder="🔎 گەڕان بە ناوەڕۆک، شار یان پۆست..." oninput="filterPosts()" style="flex:1;min-width:190px;padding:11px;border:1px solid var(--line);border-radius:12px;background:#fbfdfc">
+    <select id="communityFilter" onchange="filterPosts()" style="padding:11px;border:1px solid var(--line);border-radius:12px;background:#fff">
+      <option value="هەموو">هەموو پۆستەکان</option><option>کار و ئیش</option><option>خانوو و کرێ</option><option>هاوکاری و یارمەتی</option><option>پرسیار و گفتوگۆ</option>
+    </select>
+  </div>
+</section>
+<div class="main-grid">
+  <main class="panel">
+    <h3>🌿 پۆستە نوێکان</h3>
+    <div class="composer"><div class="avatar">ک</div><div style="flex:1"><textarea id="quickText" placeholder="چی دەتەوێت لەگەڵ کۆمەڵگە هاوبەش بکەیت؟"></textarea><div class="composer-actions"><span class="hint">بە ڕێز و ڕاستگۆیی بنووسە</span><button class="post-btn" onclick="publishQuick()">بڵاوی بکەرەوە</button></div></div></div>
+    <div class="feed" id="feed">
+      <article class="post"><div class="post-head"><div class="avatar">ئ</div><div><strong>نموونەی پۆستی کار</strong><small>نموونەی پیشاندانی پۆست</small></div><span class="tag">کار و ئیش</span></div><p>بۆ نموونە: لە شاری خۆمدا بەدوای کاری تەواوکاتدا دەگەڕێم. تکایە ئەگەر زانیاریت هەیە پەیوەندیم پێوە بکە.</p><div class="post-foot"><span>♡ هاوڕێیەتی</span><span>💬 گفتوگۆ</span></div></article>
+      <article class="post"><div class="post-head"><div class="avatar">د</div><div><strong>نموونەی پۆستی خانوو</strong><small>نموونەی پیشاندانی پۆست</small></div><span class="tag">خانوو و کرێ</span></div><p>بۆ نموونە: ژوورێک یان هاوژووری لە ناوچەیەکی دیاریکراودا دەگەڕێم.</p><div class="post-foot"><span>♡ هاوڕێیەتی</span><span>💬 گفتوگۆ</span></div></article>
+    </div>
+  </main>
+  <aside class="panel">
+    <h3>✨ چۆن بەشداری بکەیت؟</h3>
+    <div class="side-list">
+      <div class="side-item"><div class="side-icon">✍️</div><div><b>پۆستێک بنووسە</b><small>داواکاری یان پێشنیارەکەت هاوبەش بکە</small></div></div>
+      <div class="side-item"><div class="side-icon">🔎</div><div><b>بگەڕێ بەدوای یارمەتی</b><small>کار، خانوو یان زانیاری بدۆزەرەوە</small></div></div>
+      <div class="side-item"><div class="side-icon">🤝</div><div><b>یارمەتی کەسانی تر بدە</b><small>زانیاری و ئەزموونت هاوبەش بکە</small></div></div>
+    </div>
+    <div class="notice">🛡️ پاراستنی ئەندامان گرنگە: زانیاری نهێنی و ژمارەی بانکی لە پۆستدا بڵاو مەکەرەوە. پێش مامەڵەکردن، زانیارییەکان بپشکنە.</div>
+  </aside>
+</div>
+<div class="footer">کوردان بۆ کوردان · بە ڕێز، متمانە و هاوکاری ❤️</div>
+</div>
+
+<div class="modal-back" id="chatBack" onclick="if(event.target===this)closeChat()">
+ <div class="chat-modal">
+  <div class="chat-top">
+   <div class="chat-heading"><div class="chat-main-icon">💬</div><div><h3>چاتی کۆمەڵگە</h3><p id="chatWith">چاتی تایبەت</p></div></div>
+   <button class="chat-close" onclick="closeChat()" aria-label="داخستن">✕</button>
+  </div>
+  <div class="chat-presence">
+   <div class="presence-title"><span class="live-dot"></span><strong>ئەندامانی ناو چات</strong></div>
+   <div class="presence-count"><b id="chatOnlineCount">٠</b><span>کەس ئێستا لە چاتدان</span></div>
+   <div id="chatOnlineList" class="online-list"><span class="online-empty">👥 دوای پەیوەستکردنی Supabase ناوی ئەندامانی چالاک لێرە دەردەکەوێت.</span></div>
+  </div>
+  <div id="chatMessages" class="chat-messages"><div class="chat-welcome">👋 بەخێربێیت! لێرە دەتوانیت لەگەڵ ئەندامانی کۆمەڵگە گفتوگۆ بکەیت.</div></div>
+  <div class="chat-compose"><input id="chatInput" placeholder="✍️ نامەکەت بنووسە..." autocomplete="off"><button class="chat-send" id="chatSendBtn" onclick="sendPublicMessage()">ناردن ➤</button></div>
+  <p class="chat-note" id="chatStatus">🌐 چاتی گشتی؛ نامەکان بۆ هەموو ئەندامانی چوونەژوورەوە دەردەکەون.</p>
+ </div>
+</div>
+
+<div class="modal-back" id="modalBack" onclick="if(event.target===this)closeModal()"><div class="modal"><h3 id="modalTitle">پۆستی نوێ</h3><label>جۆری پۆست</label><select id="postCategory"><option>کار و ئیش</option><option>خانوو و کرێ</option><option>هاوکاری و یارمەتی</option><option>پرسیار و گفتوگۆ</option></select><label>ناو یان ناوی پیشاندراو</label><input id="postName" placeholder="ناوت بنووسە"><label>شار / ناوچە</label><input id="postCity" placeholder="بۆ نموونە: ڕۆما"><label>ناوەڕۆکی پۆست</label><textarea id="postBody" placeholder="وردەکارییەکان بنووسە..."></textarea><div class="modal-actions"><button class="pill" onclick="closeModal()">پاشگەزبوونەوە</button><button class="post-btn" onclick="publishPost()">بڵاوی بکەرەوە</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const KP_SUPABASE_URL = "https://rydmtpqddicovtwtiteu.supabase.co";
+const KP_SUPABASE_KEY = "sb_publishable_6-9eVVztrNVxmg-Iyh7RHw_kq6L4neR";
+const kpChatClient = window.supabase?.createClient(KP_SUPABASE_URL, KP_SUPABASE_KEY);
+let kpChatUser = null;
+let kpChatChannel = null;
+let kpChatLoading = false;
+
+function showCompose(){document.getElementById('modalBack').style.display='flex'}
+function closeModal(){document.getElementById('modalBack').style.display='none'}
+function chooseCategory(c){showCompose();document.getElementById('postCategory').value=c}
+function addPost(name,city,cat,body){
+ const a=document.createElement('article');a.className='post';a.dataset.category=cat;
+ const h=document.createElement('div');h.className='post-head';
+ const av=document.createElement('div');av.className='avatar';av.textContent=(name||'ک').trim().slice(0,1);
+ const who=document.createElement('div');const strong=document.createElement('strong');strong.textContent=name||'ئەندامی کۆمەڵگە';
+ const small=document.createElement('small');small.textContent=(city||'شوێن دیاری نەکراوە')+' · ئێستا';who.append(strong,small);
+ const tag=document.createElement('span');tag.className='tag';tag.textContent=cat;h.append(av,who,tag);
+ const p=document.createElement('p');p.textContent=body;
+ const f=document.createElement('div');f.className='post-foot';
+ const c=document.createElement('button');c.className='pill';c.type='button';c.textContent='💬 پەیوەندی';c.onclick=()=>openChat(name||'ئەندامی کۆمەڵگە');
+ const l=document.createElement('button');l.className='pill';l.type='button';l.textContent='♡ هاوڕێیەتی';l.onclick=()=>likePost(l);
+ f.append(c,l);a.append(h,p,f);document.getElementById('feed').prepend(a);filterPosts();
+}
+function publishPost(){
+ const body=document.getElementById('postBody').value.trim();if(!body){alert('تکایە ناوەڕۆکی پۆستەکە بنووسە.');return}
+ addPost(document.getElementById('postName').value.trim(),document.getElementById('postCity').value.trim(),document.getElementById('postCategory').value,body);
+ document.getElementById('postBody').value='';closeModal();
+}
+function publishQuick(){
+ const t=document.getElementById('quickText').value.trim();if(!t){alert('تکایە پۆستەکەت بنووسە.');return}
+ addPost('ئەندامی کۆمەڵگە','', 'پرسیار و گفتوگۆ',t);document.getElementById('quickText').value='';
+}
+function filterPosts(){
+ const q=(document.getElementById('communitySearch')?.value||'').trim().toLowerCase();
+ const cat=document.getElementById('communityFilter')?.value||'هەموو';
+ document.querySelectorAll('#feed .post').forEach(p=>{
+  const text=p.textContent.toLowerCase(),category=p.dataset.category||p.querySelector('.tag')?.textContent||'';
+  p.style.display=((cat==='هەموو'||category===cat)&&(!q||text.includes(q)))?'':'none';
+ });
+}
+function likePost(btn){btn.textContent=btn.textContent.includes('♥')?'♡ هاوڕێیەتی':'♥ پەسەندکرا'}
+function setChatStatus(message,isError=false){
+ const el=document.getElementById('chatStatus'); if(!el)return;
+ el.textContent=message; el.style.color=isError?'#b42318':'';
+}
+function escapeChatText(value){return String(value??'')}
+function renderChatMessage(row){
+ const wrap=document.createElement('div');
+ const mine=kpChatUser && row.sender_id===kpChatUser.id;
+ wrap.style.cssText='display:flex;flex-direction:column;align-items:'+(mine?'flex-start':'flex-end')+';margin:8px 0;max-width:100%';
+ const meta=document.createElement('small');meta.textContent=(row.sender_name||'ئەندامی کۆمەڵگە')+' · '+new Date(row.created_at).toLocaleString();meta.style.cssText='font-size:10px;color:#718078;margin:0 5px 3px';
+ const bubble=document.createElement('div');bubble.textContent=escapeChatText(row.message);bubble.style.cssText='white-space:pre-wrap;overflow-wrap:anywhere;background:'+(mine?'#dff1e8':'#f1f5f3')+';border:1px solid #cce5d8;padding:9px 12px;border-radius:12px;max-width:100%';
+ wrap.append(meta,bubble);return wrap;
+}
+async function loadPublicMessages(){
+ if(!kpChatClient)return;
+ const box=document.getElementById('chatMessages');
+ const {data,error}=await kpChatClient.from('kp_public_chat_messages').select('id,sender_id,sender_name,message,created_at').order('created_at',{ascending:true}).limit(100);
+ if(error){setChatStatus('⚠️ نامەکان نەهاتنەوە: '+error.message,true);return;}
+ box.replaceChildren();
+ if(!data?.length){const empty=document.createElement('div');empty.className='chat-welcome';empty.textContent='👋 یەکەم کەس بە؛ نامەیەک بنێرە!';box.append(empty);return;}
+ data.forEach(row=>box.append(renderChatMessage(row)));box.scrollTop=box.scrollHeight;
+}
+async function initPublicChat(){
+ if(!kpChatClient){setChatStatus('⚠️ پەیوەندی Supabase نەکرا.',true);return;}
+ const {data:{session},error}=await kpChatClient.auth.getSession();
+ if(error||!session?.user){setChatStatus('🔐 بۆ بەکارهێنانی چات، سەرەتا بچۆ ژوورەوەی ئەپ.',true);return;}
+ kpChatUser=session.user;
+ await loadPublicMessages();
+ if(kpChatChannel)await kpChatClient.removeChannel(kpChatChannel);
+ kpChatChannel=kpChatClient.channel('kp-public-chat-live').on('postgres_changes',{event:'INSERT',schema:'public',table:'kp_public_chat_messages'},payload=>{
+  const box=document.getElementById('chatMessages');
+  if(box.querySelector('.chat-welcome'))box.replaceChildren();
+  if(!box.querySelector('[data-chat-id="'+payload.new.id+'"]')){const node=renderChatMessage(payload.new);node.dataset.chatId=payload.new.id;box.append(node);box.scrollTop=box.scrollHeight;}
+ }).subscribe(status=>{if(status==='SUBSCRIBED')setChatStatus('🟢 چاتی گشتی پەیوەستە؛ نامەکان بۆ هەمووان دەردەکەون.');});
+}
+async function openChat(name){
+ document.getElementById('chatWith').textContent='چاتی گشتی · '+name;
+ document.getElementById('chatBack').style.display='flex';
+ await initPublicChat();
+}
+function closeChat(){document.getElementById('chatBack').style.display='none'}
+async function sendPublicMessage(){
+ const input=document.getElementById('chatInput'),v=input.value.trim(),btn=document.getElementById('chatSendBtn');
+ if(!v)return;
+ if(v.length>2000){setChatStatus('⚠️ نامەکە زۆر درێژە؛ کورتتری بکە.',true);return;}
+ if(!kpChatClient){setChatStatus('⚠️ پەیوەندی Supabase نییە.',true);return;}
+ btn.disabled=true;
+ try{
+  const {data:{session}}=await kpChatClient.auth.getSession();
+  if(!session?.user){setChatStatus('🔐 سەرەتا بچۆ ژوورەوەی ئەپ.',true);return;}
+  const {data:profile}=await kpChatClient.from('profiles').select('full_name,avatar_url').eq('id',session.user.id).maybeSingle();
+  const senderName=profile?.full_name||session.user.user_metadata?.full_name||session.user.email?.split('@')[0]||'ئەندامی کۆمەڵگە';
+  const {error}=await kpChatClient.from('kp_public_chat_messages').insert({sender_id:session.user.id,sender_name:senderName,sender_avatar_url:profile?.avatar_url||null,message:v});
+  if(error)throw error;
+  input.value='';setChatStatus('✅ نامەکەت نێردرا.');
+ }catch(err){setChatStatus('⚠️ ناردن سەرکەوتوو نەبوو: '+(err.message||'هەڵەیەک ڕوویدا'),true);}
+ finally{btn.disabled=false;}
+}
+document.getElementById('chatInput')?.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sendPublicMessage();}});
+function showRules(){alert('یاساکانی کۆمەڵگە:\n١. بە ڕێز قسە بکە.\n٢. پۆستی ساختە بڵاو مەکەرەوە.\n٣. زانیاری کەسی و بانکی مەخەرەڕوو.\n٤. فریودان و هەڕەشە قەدەغەیە.\n٥. پۆستی گوماناوی ڕاپۆرت بکە.')}
+</script>
+
+
+<nav class="unified-strip" aria-label="پەڕەکانی Kurdistan patente">
+<a href="./index.html" data-page="index.html">🏠<span>١ سەرەکی</span></a>
+<a href="./page2.html" data-page="page2.html">📺<span>٢ تیڤی و ڕادیۆ</span></a>
+<a href="./page3.html" data-page="page3.html" class="active">⭐<span>٣ کۆمەڵگە</span></a>
+<a href="./page4.html" data-page="page4.html">📘<span>٤ پرسیارەکان</span></a>
+<a href="./page5.html" data-page="page5.html">🚦<span>٥ هێما و ڕێنمایی</span></a>
+</nav>
+<script>
+(function(){
+ const current=(location.pathname.split('/').pop()||'page3.html').split('?')[0];
+ document.querySelectorAll('.unified-strip a[data-page]').forEach(a=>{
+   a.classList.toggle('active',a.getAttribute('data-page')===current);
+ });
+})();
+</script>
+
+
+<script>
+(function(){
+  const clock=document.getElementById('kpClock');
+  const date=document.getElementById('kpDate');
+  function tick(){
+    const now=new Date();
+    if(clock) clock.textContent=new Intl.DateTimeFormat('ku',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).format(now);
+    if(date) date.textContent=new Intl.DateTimeFormat('ku',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(now);
+  }
+  tick();setInterval(tick,1000);
+})();
+function weatherDescription(code){
+ if(code===0)return ['☀️','ئاسمانی ڕوون'];
+ if([1,2].includes(code))return ['🌤️','کەمێک هەور'];
+ if(code===3)return ['☁️','هەوراو'];
+ if([45,48].includes(code))return ['🌫️','تەمی'];
+ if([51,53,55,56,57].includes(code))return ['🌦️','بارانی سووک'];
+ if([61,63,65,66,67,80,81,82].includes(code))return ['🌧️','باران'];
+ if([71,73,75,77,85,86].includes(code))return ['🌨️','بەفر'];
+ if([95,96,99].includes(code))return ['⛈️','ڕەعد و بروسکە'];
+ return ['🌍','کەشوهەوا'];
+}
+function loadLocalWeather(){
+ const desc=document.getElementById('kpWeatherDesc');
+ const temp=document.getElementById('kpWeatherTemp');
+ const icon=document.getElementById('kpWeatherIcon');
+ const extra=document.getElementById('kpWeatherExtra');
+ if(!navigator.geolocation){desc.textContent='ئەم وێبگەڕە شوێن دیاری ناکات.';return}
+ desc.textContent='کەشوهەوا بار دەکرێت...';extra.textContent='';
+ navigator.geolocation.getCurrentPosition(async pos=>{
+  try{
+   const lat=pos.coords.latitude,lon=pos.coords.longitude;
+   const url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(lat)+'&longitude='+encodeURIComponent(lon)+'&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code,wind_speed_10m&timezone=auto';
+   const response=await fetch(url);
+   if(!response.ok)throw new Error('weather');
+   const data=await response.json(),c=data.current;
+   const w=weatherDescription(c.weather_code);
+   icon.textContent=w[0];temp.textContent=Math.round(c.temperature_2m)+'°C';desc.textContent=w[1];
+   extra.textContent='هەستپێکراو '+Math.round(c.apparent_temperature)+'° · با '+Math.round(c.wind_speed_10m)+' km/h';
+  }catch(e){desc.textContent='ئێستا نەتوانرا کەشوهەوا بهێنرێت.';icon.textContent='🌥️'}
+ },()=>{desc.textContent='تکایە ڕێگە بە شوێن دیاریکردن بدە.';icon.textContent='📍'},{enableHighAccuracy:false,timeout:12000,maximumAge:600000});
+}
+</script>
+
+</body></html>
