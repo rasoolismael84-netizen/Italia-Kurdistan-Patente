@@ -1,0 +1,105 @@
+<html lang="ckb" dir="rtl"><style>* { -webkit-text-size-adjust: 109.00000000000001% !important; }</style><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پەڕەی دوو - تیڤی</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#fff;background:radial-gradient(120% 60% at 50% -10%,#14603f,#0a3d29 42%,#04170f);min-height:100vh}
+.wrap{max-width:430px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px 100px}
+.logo{font-weight:900;letter-spacing:1px;text-align:center}.sub{text-align:center;color:#f2d98a;font-weight:700;margin-top:4px}
+h1{font-size:30px;margin:24px 0 4px}.muted{color:#ffffffb3;font-weight:700}
+.card{background:#ffffff14;border:1px solid #d4af3766;border-radius:24px;padding:18px;margin-top:16px;font-weight:800}
+.channel{display:flex;justify-content:space-between;width:100%;background:#ffffff14;border:1px solid #ffffff2a;color:#fff;border-radius:18px;padding:16px;margin-top:10px;font-size:17px;font-weight:900;cursor:pointer}
+video{width:100%;border-radius:20px;background:#000;margin-top:16px;display:none}
+input{width:100%;padding:14px;margin-top:10px;border-radius:14px;border:1px solid #ffffff33;background:#00000055;color:#fff;font-size:16px}
+button.main{width:100%;padding:14px;margin-top:12px;border:0;border-radius:14px;background:linear-gradient(145deg,#ffe58a,#e7bd45);color:#17130a;font-weight:900;font-size:16px;cursor:pointer}
+.del{background:#c0392b;color:#fff;border:0;border-radius:10px;padding:6px 10px;font-weight:900;cursor:pointer}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+#msg{color:#f2d98a;text-align:center;margin-top:10px;font-weight:800}
+nav{position:fixed;bottom:0;left:0;right:0;width:min(100vw,430px);height:calc(68px + env(safe-area-inset-bottom));margin:0 auto;padding:0 4px env(safe-area-inset-bottom);background:#090a09;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;z-index:9999}
+nav a{height:68px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e8e8e8;text-decoration:none;font-size:11px;font-weight:800;border-radius:16px}
+nav a span{font-size:22px}nav a.active{background:linear-gradient(145deg,#ffe58a,#e7bd45);color:#17130a}
+</style></head><body><div class="wrap">
+<div class="logo">KURDISTAN-PATENTE</div><div class="sub">Italia • Patente in Kurdo</div>
+
+<h1>📺 تیڤی</h1><div class="muted">هەموو کەناڵەکان</div>
+<video id="player" controls="" playsinline=""></video>
+<div id="list" class="card">کەناڵەکان بار دەبن...</div>
+
+<h1>⚙️ شوێنی بەڕێوەبەر</h1><div class="muted">بە ئیمەیل و پاسۆرد داخیل ببە</div>
+<div class="card">
+<div id="login">
+<input id="email" type="email" placeholder="Email" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button class="main" id="loginBtn">چوونەژوورەوە</button>
+</div>
+<div id="admin" style="display:none">
+<input id="chName" placeholder="ناوی کەناڵ">
+<input id="chUrl" placeholder="لینکی کەناڵ">
+<button class="main" id="addBtn">➕ کەناڵ زیاد بکە</button>
+<div id="adminList"></div>
+<button class="main" id="logoutBtn">چوونەدەرەوە</button>
+</div>
+<div id="msg"></div>
+</div>
+</div>
+<nav>
+<a href="./index.html"><span>🏠</span>سەرەکی</a>
+<a class="active" href="./page2.html"><span>📺</span>تیڤی</a>
+<a href="./page3.html"><span>⭐</span>کۆمەڵگە</a>
+<a href="./page4.html"><span>📘</span>پرسیارەکان</a>
+<a href="./page5.html"><span>🚦</span>تاقیکردنەوە</a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const supa=createClient('https://rydmtpqddicovtwtiteu.supabase.co','sb_publishable_6-9eVVztrNVxmg-Iyh7RHw_kq6L4neR');
+const $=id=>document.getElementById(id);let channels=[];
+async function load(){
+ const {data,error}=await supa.from('kp_channels').select('id,name,stream_url,is_active').order('id',{ascending:true});
+ channels=(data||[]).filter(r=>r.is_active!==false&&r.name);
+ $('list').innerHTML=channels.length?'':'هێشتا کەناڵ زیاد نەکراوە';
+ channels.forEach(r=>{const b=document.createElement('button');b.className='channel';
+  b.innerHTML='<span>📺 '+r.name+'</span><span>▶</span>';b.onclick=()=>play(r.stream_url);$('list').appendChild(b);});
+ $('adminList').innerHTML='';
+ channels.forEach(r=>{const d=document.createElement('div');d.className='row';
+  d.innerHTML='<span>📺 '+r.name+'</span>';const del=document.createElement('button');
+  del.className='del';del.textContent='بسڕەوە';
+  del.onclick=async()=>{await supa.from('kp_channels').delete().eq('id',r.id);load();};
+  d.appendChild(del);$('adminList').appendChild(d);});
+}
+function play(url){if(!url)return;const v=$('player');v.style.display='block';
+ if(url.includes('.m3u8')&&window.Hls&&Hls.isSupported()){const h=new Hls();h.loadSource(url);h.attachMedia(v);}else v.src=url;
+ v.play().catch(()=>{});window.scrollTo({top:0,behavior:'smooth'});}
+async function checkAdmin(){const {data}=await supa.rpc('kp_is_admin');return data===true;}
+$('loginBtn').onclick=async()=>{
+ const {error}=await supa.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){$('msg').textContent=error.message;return;}
+ if(!await checkAdmin()){await supa.auth.signOut();$('msg').textContent='ئەم هەژمارە بەڕێوەبەر نییە';return;}
+ $('login').style.display='none';$('admin').style.display='block';$('msg').textContent='بەخێر بێیت ✓';load();};
+$('addBtn').onclick=async()=>{
+ const {data:{user}}=await supa.auth.getUser();
+ const {error}=await supa.from('kp_channels').insert({name:$('chName').value.trim(),stream_url:$('chUrl').value.trim(),channel_type:'tv',is_active:true,created_by:user.id});
+ $('msg').textContent=error?error.message:'کەناڵ زیاد کرا ✓';$('chName').value='';$('chUrl').value='';load();};
+$('logoutBtn').onclick=async()=>{await supa.auth.signOut();$('admin').style.display='none';$('login').style.display='block';};
+(async()=>{const {data:{session}}=await supa.auth.getSession();
+ if(session&&await checkAdmin()){$('login').style.display='none';$('admin').style.display='block';}load();})();
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body></html>
