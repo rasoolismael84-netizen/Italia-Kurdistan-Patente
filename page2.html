@@ -1,0 +1,304 @@
+<html lang="it" dir="ltr"><style>* { -webkit-text-size-adjust: 109.00000000000001% !important; }</style><head><style>
+@font-face {
+  font-family: "Optimistic";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Optimistic Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
+}
+:where(html) {
+  font-family: "Optimistic", system-ui, sans-serif;
+}
+:where(code, pre, kbd, samp) {
+  font-family: "Optimistic Mono", ui-monospace, monospace;
+}
+</style><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پەڕەی دوو - تیڤی</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;color:#17251d;background:linear-gradient(180deg,#176b48,#0b563c 45%,#06452f);min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 14px 100px}
+.logo{font-weight:900;letter-spacing:1px;text-align:center;color:#fff}.sub{text-align:center;color:#f2d98a;font-weight:700;margin-top:4px}
+#langbar{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0}
+#langbar button{border:1px solid #d4af37;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:8px 13px;font-weight:900;cursor:pointer}
+#langbar button.on{background:linear-gradient(145deg,#ffe58a,#e7bd45);color:#17130a}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.tabs button{min-height:56px;border-radius:16px;border:1px solid #d4af37;background:rgba(255,255,255,.12);color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.tabs button.on{background:linear-gradient(145deg,#ffe58a,#e7bd45);color:#17130a}
+/* fixed classic player */
+#playerBox{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:50;background:#000;border:3px solid #d4af37;border-radius:18px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+#player{width:100%;aspect-ratio:16/9;display:block;background:#000}
+#nowPlaying{color:#f2d98a;font-weight:900;padding:9px 12px;font-size:14px;background:#0a2e1f}
+.card{background:rgba(6,57,39,.78);border:1px solid #d4af3780;color:#f5f4dc;border-radius:22px;padding:16px;margin-top:14px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.stat{background:#f3fbf5;border:1px solid #a7d2b5;border-radius:16px;padding:13px;text-align:center}
+.stat strong{font-size:27px;color:#12633e;display:block}.stat span{font-size:12px;color:#42634e;font-weight:800}
+.country{margin:10px 0;border:1px solid #72b18c;border-radius:18px;overflow:hidden;background:#d9f0e1}
+.country>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:16px 14px;font-weight:900;color:#124a32;cursor:pointer;font-size:17px}
+.country>summary::-webkit-details-marker{display:none}
+.country .count{margin-inline-start:auto;font-size:12px;background:#b8dfc7;border-radius:20px;padding:5px 9px}
+.channels{padding:0 10px 12px}
+.channel{display:flex;justify-content:space-between;width:100%;background:#f1f6f1;border:1px solid #cbd9ce;color:#17251d;border-radius:15px;padding:14px;margin-top:8px;font-size:16px;font-weight:900;cursor:pointer;text-align:start}
+.channel.playing{background:#f8df83;border-color:#c49b32}
+input{width:100%;padding:13px;margin-top:7px;border-radius:13px;border:1px solid #cbd9ce;background:#fff;color:#17251d;font-size:16px}
+label{display:block;font-weight:800;font-size:14px;margin-top:13px}
+button.main{width:100%;padding:14px;margin-top:13px;border:0;border-radius:14px;background:linear-gradient(145deg,#ffe58a,#e7bd45);color:#17130a;font-weight:900;font-size:16px;cursor:pointer}
+button.danger{background:#9b3b32;color:#fff}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.subtabs button{flex:1 1 30%;padding:12px 6px;border-radius:14px;border:1px solid #72ae88;background:#e2f2e7;color:#164b32;font-weight:900;cursor:pointer;font-size:14px}
+.subtabs button.on{background:linear-gradient(145deg,#ffe58a,#e7bd45);color:#17130a;border-color:#d6ad3d}
+.panel{display:none;background:#f4fbf5;border:1px solid #a7d2b5;border-radius:18px;padding:15px;color:#123b2b}
+.panel.on{display:block}.panel h2{margin:2px 0 6px;font-size:19px;color:#15583a}
+.preview{width:100%;max-height:190px;object-fit:cover;border-radius:14px;margin-top:10px;display:none;background:#ddd}
+video.preview{object-fit:contain;background:#000}
+#msg{color:#f2d98a;text-align:center;margin-top:12px;font-weight:800;line-height:1.7;white-space:pre-wrap}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;background:#fff;border-radius:12px;padding:10px}
+.del{background:#c0392b;color:#fff;border:0;border-radius:10px;padding:7px 11px;font-weight:900;cursor:pointer}
+.edit{background:#176b49;color:#fff;border:0;border-radius:10px;padding:7px 11px;font-weight:900;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;width:min(100vw,480px);height:calc(68px + env(safe-area-inset-bottom));margin:0 auto;padding:0 4px env(safe-area-inset-bottom);background:#090a09;display:grid;grid-template-columns:repeat(5,1fr);gap:2px;z-index:9999}
+nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#e8e8e8;text-decoration:none;font-size:11px;font-weight:800;border-radius:16px}
+nav a span{font-size:22px}nav a.active{background:linear-gradient(145deg,#ffe58a,#e7bd45);color:#17130a}
+</style></head><body><div class="wrap">
+<div class="logo">KURDISTAN-PATENTE</div><div class="sub">Italia • Patente in Kurdo</div>
+<div id="langbar"><button type="button" data-lang="sorani" class="">سۆرانی</button><button type="button" data-lang="badini" class="">بادینی</button><button type="button" data-lang="farsi" class="">فارسی</button><button type="button" data-lang="italiano" class="on">Italiano</button><button type="button" data-lang="arabi">عربي</button></div>
+<div class="tabs">
+<button id="tabTv" class="on" type="button" data-i18n="tv">📺 TV</button>
+<button id="tabAdmin" type="button" data-i18n="admin">⚙️ Admin</button>
+</div>
+
+<section id="tvSection">
+<div id="playerBox"><video id="player" controls="" playsinline=""></video><div id="nowPlaying" data-i18n="pick">Scegli un canale ▶</div></div>
+<div class="stats">
+<div class="stat"><strong id="onlineCount">—</strong><span data-i18n="online">Ora online</span></div>
+<div class="stat"><strong id="todayCount">—</strong><span data-i18n="today">Visitatori di oggi</span></div>
+</div>
+<div id="list" class="card" data-i18n="loading">Caricamento canali...</div>
+</section>
+
+<section id="adminSection" style="display:none">
+<div class="card">
+<div id="login">
+<h2 data-i18n="adminRoom">⚙️ Stanza admin</h2>
+<input id="email" type="email" placeholder="Email" autocomplete="username">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<button class="main" id="loginBtn" data-i18n="login">Accedi</button>
+</div>
+<div id="admin" style="display:none">
+<div class="subtabs" id="subtabs">
+<button type="button" data-panel="pChannels" class="on" data-i18n="channels">📺 Canali</button>
+<button type="button" data-panel="pAds" data-i18n="ads">📢 Pubblicità</button>
+<button type="button" data-panel="pVideo" data-i18n="video">🎬 Video</button>
+<button type="button" data-panel="pProfile" data-i18n="profile">👤 Profilo</button>
+<button type="button" data-panel="pStats" data-i18n="stats">📊 Statistiche</button>
+</div>
+
+<div class="panel on" id="pChannels"><h2 data-i18n="manageChannels">📺 Gestisci canali</h2>
+<input id="chName" placeholder="ناوی کەناڵ"><input id="chUrl" placeholder="لینکی کەناڵ">
+<button class="main" id="addBtn" data-i18n="addChannel">➕ Aggiungi canale</button><div id="adminList"></div></div>
+
+<div class="panel" id="pAds"><h2 data-i18n="adsTitle">📢 Le 3 pubblicità a rotazione di pagina 1</h2>
+<div id="adsBox"><div><h3>Pubblicità 1</h3><label>Nome pubblicità<input id="ad1" placeholder="KEI GRILL HOUSE"></label><label>Link immagine pubblicità<input id="ad1Url" placeholder="https://..."></label><label>Carica immagine pubblicità<input id="ad1File" type="file" accept="image/*"></label><img id="ad1Preview" class="preview" alt=""><label>Link al clic<input id="ad1Target" placeholder="https://wa.me/..."></label></div><div><h3>Pubblicità 2</h3><label>Nome pubblicità<input id="ad2" placeholder="KEI GRILL HOUSE"></label><label>Link immagine pubblicità<input id="ad2Url" placeholder="https://..."></label><label>Carica immagine pubblicità<input id="ad2File" type="file" accept="image/*"></label><img id="ad2Preview" class="preview" alt=""><label>Link al clic<input id="ad2Target" placeholder="https://wa.me/..."></label></div><div><h3>Pubblicità 3</h3><label>Nome pubblicità<input id="ad3" placeholder="KEI GRILL HOUSE"></label><label>Link immagine pubblicità<input id="ad3Url" placeholder="https://..."></label><label>Carica immagine pubblicità<input id="ad3File" type="file" accept="image/*"></label><img id="ad3Preview" class="preview" alt=""><label>Link al clic<input id="ad3Target" placeholder="https://wa.me/..."></label></div></div>
+<button class="main" id="saveAds" data-i18n="saveAds">💾 Salva e pubblica</button></div>
+
+<div class="panel" id="pVideo"><h2 data-i18n="videoTitle">🎬 Video pubblicitario</h2>
+<label><span data-i18n="videoUrl">Link video (MP4)</span><input id="adVideo" placeholder="https://...mp4"></label>
+<label><span data-i18n="uploadVideo">Carica video dal telefono</span><input id="adVideoFile" type="file" accept="video/mp4,video/webm"></label>
+<video id="videoPreview" class="preview" controls="" playsinline=""></video>
+<button class="main" id="saveVideo" data-i18n="saveVideo">⬆️ Carica e salva</button></div>
+
+<div class="panel" id="pProfile"><h2 data-i18n="profileTitle">👤 Profilo e contatti</h2>
+<label><span data-i18n="adminName">Nome admin</span><input id="profileName" value="ئیسماعیل ڕەسووڵ"></label>
+<label><span data-i18n="photoUrl">Link foto profilo</span><input id="profilePhoto" placeholder="https://..."></label>
+<label><span data-i18n="uploadPhoto">Carica foto profilo dal telefono</span><input id="profilePhotoFile" type="file" accept="image/*"></label>
+<img id="photoPreview" class="preview" alt="">
+<label>WhatsApp<input id="waLink" value="https://wa.me/393347160243"></label>
+<label>Facebook<input id="fbLink" placeholder="https://www.facebook.com/..."></label>
+<label><span data-i18n="prices">Prezzi pubblicità</span><input id="prices" value="١٥، ٢٥، ١٠، ٤٠ یۆرۆ"></label>
+<button class="main" id="saveProfile" data-i18n="saveProfile">💾 Salva profilo e Facebook</button></div>
+
+<div class="panel" id="pStats"><h2 data-i18n="statsTitle">📊 Statistiche e visite</h2>
+<div class="stats">
+<div class="stat"><strong id="onlineCount2">—</strong><span data-i18n="online">Ora online</span></div>
+<div class="stat"><strong id="todayCount2">—</strong><span data-i18n="today">Visitatori di oggi</span></div>
+</div></div>
+
+<button class="main danger" id="logoutBtn" data-i18n="logout">↪ Esci dall'account admin</button>
+</div>
+<div id="msg"></div>
+</div>
+</section>
+</div>
+<nav>
+<a href="./index.html"><span>🏠</span><i data-i18n="home">Home</i></a>
+<a class="active" href="./page2.html"><span>📺</span><i data-i18n="tv2">TV</i></a>
+<a href="./page3.html"><span>⭐</span><i data-i18n="community">Comunità</i></a>
+<a href="./page4.html"><span>📘</span><i data-i18n="questions">Domande</i></a>
+<a href="./page5.html"><span>🚦</span><i data-i18n="exam">Esame</i></a>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@1"></script>
+<script>
+const I18N={
+sorani:{dir:'rtl',lang:'ckb',tv:'📺 تیڤی',admin:'⚙️ بەڕێوەبەر',pick:'کەناڵێک هەڵبژێرە ▶',online:'ئێستا لەسەر هێڵن',today:'سەردانیکەرانی ئەمڕۆ',loading:'کەناڵەکان باردەکرێن...',adminRoom:'⚙️ ژووری بەڕێوەبەر',login:'چوونە ژوورەوە',channels:'📺 کەناڵەکان',ads:'📢 ڕیکلامەکان',video:'🎬 ڤیدیۆ',profile:'👤 پرۆفایل',stats:'📊 ئامارەکان',manageChannels:'📺 بەڕێوەبردنی کەناڵەکان',addChannel:'➕ کەناڵ زیاد بکە',adsTitle:'📢 سێ ڕیکلامە گەڕۆکەکەی پەڕەی یەک',saveAds:'💾 ڕیکلامەکان پاشەکەوت بکە و بڵاوبکەرەوە',videoTitle:'🎬 ڤیدیۆی ڕیکلام',videoUrl:'لینکی ڤیدیۆ (MP4)',uploadVideo:'ڤیدیۆ لە مۆبایل باربکە',saveVideo:'⬆️ باربکە و پاشەکەوت بکە',profileTitle:'👤 پرۆفایل و پەیوەندی',adminName:'ناوی بەڕێوەبەر',photoUrl:'لینکی وێنەی پرۆفایل',uploadPhoto:'وێنەی پرۆفایل لە مۆبایل باربکە',prices:'نرخی ڕیکلامەکان',saveProfile:'💾 پرۆفایل و فەیسبووک پاشەکەوت بکە',statsTitle:'📊 ئامار و سەردانەکان',logout:'↪ لە هەژماری بەڕێوەبەر بچۆ دەرەوە',home:'سەرەکی',tv2:'تیڤی',community:'کۆمەڵگە',questions:'پرسیارەکان',exam:'تاقیکردنەوە',ad:'ڕیکلامی',adName:'ناوی ڕیکلام',adImage:'لینکی وێنەی ڕیکلام',adUpload:'بارکردنی وێنە لە مۆبایل',adTarget:'لینک کاتێک کلیکی لێ دەکرێت'},
+
+badini:{dir:'rtl',lang:'ckb',tv:'📺 تیڤی',admin:'⚙️ ڕێڤەبەر',pick:'کەناڵەکی هەلبژێرە ▶',online:'نوکە ل سەر هێڵێ',today:'سەردانکەرێن ئەڤرۆ',loading:'کەناڵ دهێنە بارکرن...',adminRoom:'⚙️ ژوورا ڕێڤەبەری',login:'چوونە ژوور',channels:'📺 کەناڵ',ads:'📢 ڕیکلام',video:'🎬 ڤیدیۆ',profile:'👤 پرۆفایل',stats:'📊 ئامار',manageChannels:'📺 ڕێڤەبرنا کەناڵان',addChannel:'➕ کەناڵێ زێدە بکە',adsTitle:'📢 سێ ڕیکلامێن دزڤرن یێن پەڕێ ئێکێ',saveAds:'💾 ڕیکلامان بپارێزە و بەلاڤ بکە',videoTitle:'🎬 ڤیدیۆیا ڕیکلامێ',videoUrl:'لینکێ ڤیدیۆیێ (MP4)',uploadVideo:'ڤیدیۆیێ ژ مۆبایلێ بار بکە',saveVideo:'⬆️ بار بکە و بپارێزە',profileTitle:'👤 پرۆفایل و پەیوەندی',adminName:'ناڤێ ڕێڤەبەری',photoUrl:'لینکێ وێنەیێ پرۆفایلێ',uploadPhoto:'وێنەیێ پرۆفایلێ ژ مۆبایلێ بار بکە',prices:'نرخێن ڕیکلامێ',saveProfile:'💾 پرۆفایل و فەیسبووکێ بپارێزە',statsTitle:'📊 ئامار و سەردان',logout:'↪ ژ هەژمارا ڕێڤەبەری دەرکەڤە',home:'سەرەکی',tv2:'تیڤی',community:'کۆمەڵگە',questions:'پرسیار',exam:'تاقیکرن',ad:'ڕیکلاما',adName:'ناڤێ ڕیکلامێ',adImage:'لینکێ وێنەیێ ڕیکلامێ',adUpload:'وێنەیێ ڕیکلامێ بار بکە',adTarget:'لینک دەمێ کلیک لێ دهێتە کرن'},
+farsi:{dir:'rtl',lang:'fa',tv:'📺 تلویزیون',admin:'⚙️ مدیر',pick:'یک کانال انتخاب کن ▶',online:'الان آنلاین',today:'بازدیدکنندگان امروز',loading:'کانال‌ها در حال بارگذاری...',adminRoom:'⚙️ اتاق مدیر',login:'ورود',channels:'📺 کانال‌ها',ads:'📢 تبلیغات',video:'🎬 ویدیو',profile:'👤 پروفایل',stats:'📊 آمار',manageChannels:'📺 مدیریت کانال‌ها',addChannel:'➕ افزودن کانال',adsTitle:'📢 سه تبلیغ چرخشی صفحه یک',saveAds:'💾 ذخیره و انتشار تبلیغات',videoTitle:'🎬 ویدیوی تبلیغ',videoUrl:'لینک ویدیو (MP4)',uploadVideo:'بارگذاری ویدیو از موبایل',saveVideo:'⬆️ بارگذاری و ذخیره',profileTitle:'👤 پروفایل و تماس',adminName:'نام مدیر',photoUrl:'لینک عکس پروفایل',uploadPhoto:'بارگذاری عکس پروفایل از موبایل',prices:'قیمت تبلیغات',saveProfile:'💾 ذخیره پروفایل و فیسبوک',statsTitle:'📊 آمار و بازدید',logout:'↪ خروج از حساب مدیر',home:'خانه',tv2:'تلویزیون',community:'جامعه',questions:'سؤال‌ها',exam:'آزمون',ad:'تبلیغ',adName:'نام تبلیغ',adImage:'لینک عکس تبلیغ',adUpload:'بارگذاری عکس تبلیغ',adTarget:'لینک هنگام کلیک'},
+italiano:{dir:'ltr',lang:'it',tv:'📺 TV',admin:'⚙️ Admin',pick:'Scegli un canale ▶',online:'Ora online',today:'Visitatori di oggi',loading:'Caricamento canali...',adminRoom:'⚙️ Stanza admin',login:'Accedi',channels:'📺 Canali',ads:'📢 Pubblicità',video:'🎬 Video',profile:'👤 Profilo',stats:'📊 Statistiche',manageChannels:'📺 Gestisci canali',addChannel:'➕ Aggiungi canale',adsTitle:'📢 Le 3 pubblicità a rotazione di pagina 1',saveAds:'💾 Salva e pubblica',videoTitle:'🎬 Video pubblicitario',videoUrl:'Link video (MP4)',uploadVideo:'Carica video dal telefono',saveVideo:'⬆️ Carica e salva',profileTitle:'👤 Profilo e contatti',adminName:"Nome admin",photoUrl:'Link foto profilo',uploadPhoto:'Carica foto profilo dal telefono',prices:'Prezzi pubblicità',saveProfile:'💾 Salva profilo e Facebook',statsTitle:'📊 Statistiche e visite',logout:"↪ Esci dall'account admin",home:'Home',tv2:'TV',community:'Comunità',questions:'Domande',exam:'Esame',ad:'Pubblicità',adName:'Nome pubblicità',adImage:'Link immagine pubblicità',adUpload:'Carica immagine pubblicità',adTarget:'Link al clic'},
+arabi:{dir:'rtl',lang:'ar',tv:'📺 التلفزيون',admin:'⚙️ المدير',pick:'اختر قناة ▶',online:'متصل الآن',today:'زوار اليوم',loading:'جارٍ تحميل القنوات...',adminRoom:'⚙️ غرفة المدير',login:'تسجيل الدخول',channels:'📺 القنوات',ads:'📢 الإعلانات',video:'🎬 الفيديو',profile:'👤 الملف الشخصي',stats:'📊 الإحصائيات',manageChannels:'📺 إدارة القنوات',addChannel:'➕ إضافة قناة',adsTitle:'📢 الإعلانات الثلاثة الدوارة في الصفحة الأولى',saveAds:'💾 حفظ ونشر الإعلانات',videoTitle:'🎬 فيديو الإعلان',videoUrl:'رابط الفيديو (MP4)',uploadVideo:'رفع الفيديو من الهاتف',saveVideo:'⬆️ رفع وحفظ',profileTitle:'👤 الملف الشخصي والتواصل',adminName:'اسم المدير',photoUrl:'رابط صورة الملف الشخصي',uploadPhoto:'رفع صورة الملف الشخصي من الهاتف',prices:'أسعار الإعلانات',saveProfile:'💾 حفظ الملف الشخصي وفيسبوك',statsTitle:'📊 الإحصائيات والزيارات',logout:'↪ تسجيل الخروج من حساب المدير',home:'الرئيسية',tv2:'التلفزيون',community:'المجتمع',questions:'الأسئلة',exam:'الامتحان',ad:'إعلان',adName:'اسم الإعلان',adImage:'رابط صورة الإعلان',adUpload:'رفع صورة الإعلان',adTarget:'الرابط عند النقر'},
+
+
+
+
+};
+const orig={};document.querySelectorAll('[data-i18n]').forEach(e=>orig[e.dataset.i18n]=e.textContent);
+let curLang='sorani';
+function applyLang(id){curLang=id;const t=I18N[id];
+ document.querySelectorAll('[data-i18n]').forEach(e=>{const k=e.dataset.i18n;e.textContent=(t&&t[k])||orig[k]||e.textContent;});
+ document.documentElement.dir=t?t.dir:'rtl';document.documentElement.lang=t?t.lang:'ckb';
+ try{localStorage.setItem('kp-ui-language',id)}catch(e){}
+ document.querySelectorAll('#langbar button').forEach(b=>b.classList.toggle('on',b.dataset.lang===id));
+ buildAds(false);
+}
+const bar=document.getElementById('langbar');
+[['sorani','سۆرانی'],['badini','بادینی'],['farsi','فارسی'],['italiano','Italiano'],['arabi','عربي']].forEach(([id,label])=>{const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.lang=id;b.onclick=()=>applyLang(id);bar.appendChild(b);});
+// tabs: one click = that section
+const $=id=>document.getElementById(id);
+function showSection(which){const tv=which==='tv';$('tvSection').style.display=tv?'block':'none';$('adminSection').style.display=tv?'none':'block';$('tabTv').classList.toggle('on',tv);$('tabAdmin').classList.toggle('on',!tv);window.scrollTo({top:0,behavior:'smooth'});}
+$('tabTv').onclick=()=>showSection('tv');$('tabAdmin').onclick=()=>showSection('admin');
+document.querySelectorAll('#subtabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#subtabs button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.panel));
+});
+// 3 rotating ads form
+function adVal(i,f){return localStorage.getItem('kp_ad'+i+f)||''}
+function buildAds(restore=true){
+ const t=I18N[curLang]||{};const box=$('adsBox');const keep={};
+ if(!restore)box.querySelectorAll('input').forEach(i=>keep[i.id]=i.value);
+ box.innerHTML='';
+ for(let i=1;i<=3;i++){
+  const d=document.createElement('div');
+  d.innerHTML='<h3>'+(t.ad||'ڕیکلامی')+' '+i+'</h3>'
+  +'<label>'+(t.adName||'ناوی ڕیکلام')+'<input id="ad'+i+'" placeholder="KEI GRILL HOUSE"></label>'
+  +'<label>'+(t.adImage||'لینکی وێنەی ڕیکلام')+'<input id="ad'+i+'Url" placeholder="https://..."></label>'
+  +'<label>'+(t.adUpload||'بارکردنی وێنە لە مۆبایل')+'<input id="ad'+i+'File" type="file" accept="image/*"></label>'
+  +'<img id="ad'+i+'Preview" class="preview" alt="">'
+  +'<label>'+(t.adTarget||'لینک کاتێک کلیکی لێ دەکرێت')+'<input id="ad'+i+'Target" placeholder="https://wa.me/..."></label>';
+  box.appendChild(d);
+  ['','Url','Target'].forEach(f=>{const el=$('ad'+i+f);el.value=keep['ad'+i+f]??adVal(i,f);});
+  const prev=$('ad'+i+'Preview');const show=src=>{if(src){prev.src=src;prev.style.display='block';}};
+  show($('ad'+i+'Url').value);
+  $('ad'+i+'Url').oninput=e=>show(e.target.value);
+  $('ad'+i+'File').onchange=e=>{const f=e.target.files[0];if(f)show(URL.createObjectURL(f));};
+ }
+}
+buildAds();
+['profileName','profilePhoto','waLink','fbLink','prices','adVideo'].forEach(id=>{const v=localStorage.getItem('kp_'+id);if(v)$(id).value=v;});
+function previewFile(inputId,imgId,urlId){$(inputId).onchange=e=>{const f=e.target.files[0];if(f){const el=$(imgId);el.src=URL.createObjectURL(f);el.style.display='block';}};if(urlId)$(urlId).oninput=e=>{const el=$(imgId);if(e.target.value){el.src=e.target.value;el.style.display='block';}};}
+previewFile('profilePhotoFile','photoPreview','profilePhoto');
+previewFile('adVideoFile','videoPreview','adVideo');
+if($('profilePhoto').value){$('photoPreview').src=$('profilePhoto').value;$('photoPreview').style.display='block';}
+let saved='sorani';try{saved=localStorage.getItem('kp-ui-language')||'sorani'}catch(e){}
+applyLang(['sorani','badini','farsi','italiano','arabi'].includes(saved)?saved:'sorani');
+</script>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const supa=createClient('https://rydmtpqddicovtwtiteu.supabase.co','sb_publishable_6-9eVVztrNVxmg-Iyh7RHw_kq6L4neR');
+const $=id=>document.getElementById(id);
+let playlistChannels=[],dbChannels=[],hlsPlayer=null,adminMode=false;
+const say=m=>{$('msg').textContent=m;};
+function parseM3U(text){const lines=text.replace(/^\uFEFF/,'').split(/\r?\n/);const out=[];
+ for(let i=0;i<lines.length;i++){const line=lines[i].trim();if(!line.startsWith('#EXTINF:'))continue;let url='';
+  for(let j=i+1;j<lines.length;j++){const x=lines[j].trim();if(!x||x.startsWith('#'))continue;if(/^https?:\/\//i.test(x)){url=x;i=j;break;}}
+  if(!url)continue;const comma=line.indexOf(','),title=comma>=0?line.slice(comma+1).trim():'کەناڵی بێ ناو';
+  const group=(line.match(/group-title="([^"]*)"/i)||[])[1]||'کەناڵەکان';
+  out.push({id:'m3u-'+out.length,name:title,stream_url:url,category:group,source:'playlist'});}
+ return out;}
+async function uploadOne(inputId,fieldId){const file=$(inputId)?.files?.[0];if(!file)return $(fieldId).value;
+ const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=Date.now()+'-'+safe;
+ const {data,error}=await supa.storage.from('kp-media').upload(path,file,{upsert:true,contentType:file.type});
+ if(error)throw new Error('بارکردن: '+error.message+' (kp-media bucket / RLS بپشکنە)');
+ const {data:pub}=supa.storage.from('kp-media').getPublicUrl(data.path);
+ $(fieldId).value=pub.publicUrl;return pub.publicUrl;}
+async function saveSetting(key,value){
+ localStorage.setItem('kp_'+key,value);
+ const {error}=await supa.from('kp_settings').upsert({key,value},{onConflict:'key'});
+ if(error)throw new Error('kp_settings: '+error.message);
+}
+$('saveAds').onclick=async()=>{try{say('⏳...');
+ for(let i=1;i<=3;i++){await uploadOne('ad'+i+'File','ad'+i+'Url');
+  const title=$('ad'+i).value.trim(),image_url=$('ad'+i+'Url').value.trim(),target_url=$('ad'+i+'Target').value.trim();
+  localStorage.setItem('kp_ad'+i,title);localStorage.setItem('kp_ad'+i+'Url',image_url);localStorage.setItem('kp_ad'+i+'Target',target_url);
+  const {error}=await supa.from('kp_page1_ads').upsert({slot:i,title,image_url,target_url},{onConflict:'slot'});
+  if(error)throw new Error('kp_page1_ads: '+error.message);}
+ say('ڕیکلامەکان بڵاوکرانەوە لە پەڕەی یەک ✓');}catch(e){say('❌ '+e.message);}};
+$('saveVideo').onclick=async()=>{try{say('⏳...');const url=await uploadOne('adVideoFile','adVideo');
+ await saveSetting('adVideo',url);say('ڤیدیۆکە پاشەکەوت کرا ✓');}catch(e){say('❌ '+e.message);}};
+$('saveProfile').onclick=async()=>{try{say('⏳...');await uploadOne('profilePhotoFile','profilePhoto');
+ for(const id of ['profileName','profilePhoto','waLink','fbLink','prices'])await saveSetting(id,$(id).value.trim());
+ if($('profilePhoto').value){$('photoPreview').src=$('profilePhoto').value;$('photoPreview').style.display='block';}
+ say('پرۆفایل و فەیسبووک پاشەکەوت کران ✓');}catch(e){say('❌ '+e.message);}};
+async function loadPlaylist(){try{const res=await fetch('./channels.m3u',{cache:'no-store'});if(!res.ok)throw new Error('HTTP '+res.status);
+ playlistChannels=parseM3U(await res.text());}catch(e){playlistChannels=[];say('⚠️ پلەیلیست بار نەبوو: '+e.message);}}
+async function loadDatabase(){try{const {data,error}=await supa.from('kp_channels').select('id,name,stream_url,is_active,category,language_group').order('id');
+ if(error)throw error;dbChannels=(data||[]).filter(r=>r.is_active!==false&&r.name&&r.stream_url);}catch(e){dbChannels=[];}}
+function allChannels(){const seen=new Set(),out=[];[...playlistChannels,...dbChannels.map(r=>({...r,source:'database'}))].forEach(r=>{const k=(r.stream_url||'').trim();if(!k||seen.has(k))return;seen.add(k);out.push(r);});return out;}
+function render(){const list=$('list'),items=allChannels();list.innerHTML='';
+ const st=document.createElement('div');st.textContent=items.length.toLocaleString()+' کەناڵ';st.style.cssText='color:#f2d98a;font-weight:900;margin-bottom:8px';list.appendChild(st);
+ const groups={};items.forEach(r=>{const g=r.category||r.language_group||'کەناڵەکان';(groups[g]=groups[g]||[]).push(r);});
+ Object.keys(groups).sort((a,b)=>a.localeCompare(b)).forEach(g=>{
+  const panel=document.createElement('details');panel.className='country';
+  const head=document.createElement('summary');head.innerHTML='<span>🌍 '+g+'</span><span class="count">'+groups[g].length+' کەناڵ ⌄</span>';
+  const body=document.createElement('div');body.className='channels';
+  groups[g].forEach(r=>{const b=document.createElement('button');b.className='channel';b.innerHTML='<span>📺 '+r.name+'</span><span>▶</span>';b.onclick=()=>playStream(r,b);body.appendChild(b);});
+  panel.append(head,body);list.appendChild(panel);});
+ renderAdminList();}
+function playStream(r,button){const v=$('player');$('nowPlaying').textContent='📺 '+r.name;
+ if(hlsPlayer){hlsPlayer.destroy();hlsPlayer=null;}
+ if(window.Hls&&window.Hls.isSupported()&&/\.m3u8(?:$|\?)/i.test(r.stream_url)){hlsPlayer=new window.Hls();hlsPlayer.loadSource(r.stream_url);hlsPlayer.attachMedia(v);}
+ else v.src=r.stream_url;
+ v.play().catch(()=>{});document.querySelectorAll('.channel.playing').forEach(x=>x.classList.remove('playing'));button.classList.add('playing');
+ $('playerBox').scrollIntoView({behavior:'smooth',block:'start'});}
+function renderAdminList(){const box=$('adminList');box.innerHTML='';
+ dbChannels.forEach(r=>{const d=document.createElement('div');d.className='row';
+  d.innerHTML='<span>📺 '+r.name+'</span>';
+  const ed=document.createElement('button');ed.className='edit';ed.textContent='دەستکاری';
+  ed.onclick=async()=>{const name=prompt('ناوی نوێی کەناڵ',r.name);if(name===null)return;const url=prompt('لینکی نوێی کەناڵ',r.stream_url);if(url===null)return;
+   const {error}=await supa.from('kp_channels').update({name:name.trim(),stream_url:url.trim()}).eq('id',r.id);say(error?'❌ '+error.message:'دەستکاری کرا ✓');await loadDatabase();render();};
+  const del=document.createElement('button');del.className='del';del.textContent='بسڕەوە';
+  del.onclick=async()=>{if(!confirm('ئەم کەناڵە بسڕدرێتەوە؟'))return;const {error}=await supa.from('kp_channels').delete().eq('id',r.id);say(error?'❌ '+error.message:'سڕایەوە ✓');await loadDatabase();render();};
+  const a=document.createElement('div');a.style.display='flex';a.style.gap='6px';a.append(ed,del);d.appendChild(a);box.appendChild(d);});}
+async function refresh(){await loadPlaylist();await loadDatabase();render();}
+async function checkAdmin(){const {data,error}=await supa.rpc('kp_is_admin');if(error)throw error;return data===true;}
+function enterAdmin(){adminMode=true;$('login').style.display='none';$('admin').style.display='block';}
+$('loginBtn').onclick=async()=>{const {error}=await supa.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});
+ if(error){say('❌ '+error.message);return;}
+ try{if(!await checkAdmin()){await supa.auth.signOut();say('ئەم هەژمارە بەڕێوەبەر نییە');return;}}
+ catch(e){await supa.auth.signOut();say('پشکنینی بەڕێوەبەر سەرکەوتوو نەبوو: '+e.message);return;}
+ enterAdmin();say('بەخێر بێیت ✓');await refresh();};
+$('addBtn').onclick=async()=>{const name=$('chName').value.trim(),url=$('chUrl').value.trim();
+ if(!name||!/^https?:\/\//i.test(url)){say('ناوی کەناڵ و لینکی دروستی http/https بنووسە');return;}
+ const {data:{user}}=await supa.auth.getUser();if(!user){say('سەرەتا بچۆ ژوورەوە');return;}
+ const {error}=await supa.from('kp_channels').insert({name,stream_url:url,channel_type:'tv',is_active:true,created_by:user.id});
+ say(error?'❌ '+error.message:'کەناڵ زیاد کرا ✓');if(!error){$('chName').value='';$('chUrl').value='';await refresh();}};
+$('logoutBtn').onclick=async()=>{await supa.auth.signOut();adminMode=false;$('admin').style.display='none';$('login').style.display='block';$('password').value='';say('لە هەژماری بەڕێوەبەر چوویتە دەرەوە ✓');};
+(async()=>{try{const {data:{session}}=await supa.auth.getSession();
+  if(session){try{if(await checkAdmin())enterAdmin();else await supa.auth.signOut();}catch(e){await supa.auth.signOut();}}}catch(e){}
+ await refresh();
+ const presence=supa.channel('kp-live-visitors',{config:{presence:{key:crypto.randomUUID()}}});
+ presence.on('presence',{event:'sync'},()=>{const n=Object.values(presence.presenceState()).reduce((a,v)=>a+v.length,0);
+  $('onlineCount').textContent=n.toLocaleString();$('onlineCount2').textContent=n.toLocaleString();});
+ presence.subscribe(async s=>{if(s==='SUBSCRIBED')await presence.track({online:true,at:new Date().toISOString()});});
+ try{await supa.from('kp_page_views').insert({page:'page2'});
+  const start=new Date();start.setHours(0,0,0,0);
+  const {count,error}=await supa.from('kp_page_views').select('id',{count:'exact',head:true}).gte('created_at',start.toISOString());
+  if(error)throw error;$('todayCount').textContent=(count??0).toLocaleString();$('todayCount2').textContent=(count??0).toLocaleString();
+ }catch(e){$('todayCount').textContent='—';$('todayCount2').textContent='—';}
+})();
+</script><script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
+</body></html>
