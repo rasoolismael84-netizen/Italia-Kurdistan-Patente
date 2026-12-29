@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TV — KURDISTAN PATENTE DI GUIDA</title>
+<meta name="description" content="کەناڵە کوردی، عێراقی و ئیتاڵییەکان بە زیندوویی لە کوردستان پاتەنتە.">
+<meta name="theme-color" content="#06231a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2306231a'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%93%BA%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#04150f;--bg2:#06231a;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);
+--text:#f4f7f2;--muted:#a9bcae;--gold:#e8c85a;--radius:22px;--nav-h:78px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);
+background:radial-gradient(900px 480px at 85% -80px,rgba(232,200,90,.16),transparent 60%),
+radial-gradient(800px 520px at -10% 240px,rgba(47,191,113,.13),transparent 60%),
+linear-gradient(180deg,var(--bg2),var(--bg) 340px);min-height:100vh;
+padding-bottom:calc(var(--nav-h) + 26px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 8px}
+a{color:inherit;text-decoration:none}
+header{display:flex;flex-direction:column;gap:13px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:25px;flex:none;
+background:linear-gradient(145deg,#0d3a2a,#07271c);border:1px solid rgba(232,200,90,.45)}
+.logo{direction:ltr}
+.logo .flag{width:64px;height:auto;display:block;margin-bottom:6px;border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.logo svg.title{width:min(400px,70vw);height:auto;display:block}
+.logo svg.title text{fill:#fff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:900;font-size:44px}
+.brand small{color:var(--gold);letter-spacing:.14em;font-size:10px;font-weight:700}
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.langs button{border:1px solid rgba(232,200,90,.45);background:rgba(255,255,255,.08);color:var(--text);
+border-radius:13px;padding:11px 4px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.langs button.active{background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;border-color:transparent}
+.hero{margin-top:18px}
+.hero h2{font-size:27px;margin:0 0 7px}
+.hero p{color:var(--muted);line-height:1.9;margin:0;font-size:14.5px}
+.player{margin-top:16px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+background:#000;aspect-ratio:16/9;position:relative;display:none}
+.player.show{display:block}
+.player video{width:100%;height:100%;display:block;background:#000}
+.player .bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;
+padding:11px 13px;background:linear-gradient(180deg,rgba(0,0,0,.75),transparent)}
+.player .bar b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .bar button{border:0;background:rgba(255,255,255,.16);color:#fff;width:34px;height:34px;
+border-radius:50%;cursor:pointer;font-size:15px;flex:none}
+.player .msg{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;
+background:rgba(0,0,0,.72);color:#fff;line-height:1.9}
+.player .msg.show{display:grid}
+.player .msg button{margin-top:10px;border:0;border-radius:13px;padding:11px 20px;font:inherit;
+font-weight:900;background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;cursor:pointer}
+.ad{position:relative;border-radius:var(--radius);overflow:hidden;margin-top:16px;
+border:1px solid rgba(232,200,90,.35);
+background:linear-gradient(135deg,rgba(232,200,90,.17),rgba(47,191,113,.10) 55%,rgba(255,255,255,.04));min-height:118px}
+.ad .tag{position:absolute;top:11px;inset-inline-start:12px;font-size:10.5px;font-weight:900;color:#173323;
+background:linear-gradient(145deg,#f6dc83,#d7b43e);padding:3px 9px;border-radius:999px}
+.ad .inner{padding:34px 18px 18px;display:flex;align-items:center;gap:14px}
+.ad .ad-ico{font-size:34px;flex:none;width:58px;height:58px;border-radius:17px;display:grid;place-items:center;
+background:rgba(0,0,0,.24);border:1px solid rgba(255,255,255,.14)}
+.ad h4{margin:0 0 4px;font-size:17px}.ad p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.ad .cta{margin-inline-start:auto;flex:none;background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;
+font-weight:900;font-size:13.5px;padding:11px 15px;border-radius:13px;white-space:nowrap}
+.search{width:100%;margin-top:18px;border:1px solid var(--line);background:var(--card);color:var(--text);
+border-radius:16px;padding:15px 16px;font:inherit;font-size:15.5px;outline:none}
+.search:focus{border-color:rgba(232,200,90,.6)}
+.chips{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
+padding:9px 14px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.chips button.active{background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;border-color:transparent}
+.group{margin-top:11px;border:1px solid var(--line);border-radius:19px;background:var(--card);overflow:hidden}
+.group>button{width:100%;display:flex;align-items:center;gap:11px;border:0;background:none;color:var(--text);
+font:inherit;font-size:16px;font-weight:850;padding:16px;cursor:pointer;text-align:start}
+.group>button .count{margin-inline-start:auto;color:var(--muted);font-size:12.5px;font-weight:700}
+.group>button .chev{color:var(--gold);transition:transform .2s}
+.group.open>button .chev{transform:rotate(180deg)}
+.channels{display:none;padding:0 10px 10px}
+.group.open .channels{display:block}
+.chan{display:flex;align-items:center;gap:12px;width:100%;border:0;background:rgba(255,255,255,.045);
+color:var(--text);font:inherit;border-radius:15px;padding:10px 12px;margin-top:8px;cursor:pointer;text-align:start}
+.chan:active{background:rgba(232,200,90,.16)}
+.chan img,.chan .ph{width:46px;height:46px;border-radius:12px;flex:none;object-fit:contain;background:rgba(255,255,255,.09)}
+.chan .ph{display:grid;place-items:center;font-size:21px}
+.chan .name{flex:1;font-weight:750;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chan .warn{color:#ffb3b3;font-size:11px;font-weight:800}
+.chan .fav{flex:none;border:0;background:none;font-size:19px;cursor:pointer;color:#5c6f60;padding:4px}
+.chan .fav.on{color:var(--gold)}
+.status{color:var(--muted);text-align:center;padding:26px 10px;line-height:1.9}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,1fr);
+gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+background:rgba(3,20,14,.94);border-top:1px solid rgba(232,200,90,.35);backdrop-filter:blur(16px)}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:16px;
+color:#ffeeb0;font-size:11.5px;font-weight:800}
+nav.bottom a .ico{font-size:21px;line-height:1.15}
+nav.bottom a.active{background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323}
+@media (min-width:600px){nav.bottom{left:50%;right:auto;width:min(100%,560px);transform:translateX(-50%);
+border-radius:24px 24px 0 0;border-inline:1px solid rgba(232,200,90,.35)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand">
+    <div class="mark">📺</div>
+    <div class="logo">
+      <svg class="flag" viewBox="0 0 90 60" role="img" aria-label="ئاڵای کوردستان">
+      <rect width="90" height="20" fill="#ed2024"/><rect y="20" width="90" height="20" fill="#ffffff"/>
+      <rect y="40" width="90" height="20" fill="#278e43"/>
+      <g fill="#febd11"><circle cx="45" cy="30" r="7"/><g id="rays2"><path d="M45 15l2.2 7h-4.4z"/></g>
+      <use href="#rays2" transform="rotate(30 45 30)"/><use href="#rays2" transform="rotate(60 45 30)"/>
+      <use href="#rays2" transform="rotate(90 45 30)"/><use href="#rays2" transform="rotate(120 45 30)"/>
+      <use href="#rays2" transform="rotate(150 45 30)"/><use href="#rays2" transform="rotate(180 45 30)"/>
+      <use href="#rays2" transform="rotate(210 45 30)"/><use href="#rays2" transform="rotate(240 45 30)"/>
+      <use href="#rays2" transform="rotate(270 45 30)"/><use href="#rays2" transform="rotate(300 45 30)"/>
+      <use href="#rays2" transform="rotate(330 45 30)"/></g></svg>
+      <svg class="title" viewBox="0 0 560 118" role="img" aria-label="KURDISTAN PATENTE DI GUIDA">
+      <text x="0" y="46" textLength="560" lengthAdjust="spacingAndGlyphs">KURDISTAN</text>
+      <text x="0" y="104" textLength="560" lengthAdjust="spacingAndGlyphs">PATENTE DI GUIDA</text></svg>
+      <small>ITALIA • KURDISTAN</small>
+    </div>
+  </div>
+  <div class="langs" id="langs">
+    <button data-lang="ckb" class="active">سۆرانی</button><button data-lang="kmr">بادینی</button>
+    <button data-lang="ar">عربي</button><button data-lang="fa">فارسی</button>
+    <button data-lang="it">Italiano</button><button data-lang="en">English</button>
+    <button data-lang="tr">Türkçe</button><button data-lang="de">Deutsch</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h2 data-i18n="title">📺 TV بە زیندوویی</h2>
+  <p data-i18n="desc">کەناڵە کوردی، عێراقی و ئیتاڵییەکان. کەناڵێک هەڵبژێرە و سەیر بکە.</p>
+</section>
+
+<div class="player" id="player">
+  <video id="video" controls playsinline></video>
+  <div class="bar"><b id="nowPlaying"></b><button id="closePlayer" aria-label="داخستن">✕</button></div>
+  <div class="msg" id="playerMsg"><div><div data-i18n="failed">ئەم کەناڵە ئێستا کار ناکات 😔</div>
+  <button id="retry" data-i18n="retry">دووبارە هەوڵ بدە</button></div></div>
+</div>
+
+<!-- Video ad slot: under the player -->
+<aside class="ad" data-ad-slot="tv-under-player" aria-label="ڕیکلام">
+  <span class="tag" data-i18n="ad">ڕیکلام</span>
+  <div class="inner"><div class="ad-ico">🎬</div>
+    <div><h4 data-i18n="adTitle">ڕیکلامی ڤیدیۆییەکەت لێرە</h4>
+    <p data-i18n="adDesc">لە ژێر پلەیەری TV، لەبەر چاوی بینەران</p></div>
+    <a class="cta" href="./index.html#advertise" data-i18n="adCta">ڕیکلام بکە</a>
+  </div>
+</aside>
+
+<input class="search" id="search" type="search" placeholder="🔎 گەڕان بە ناوی کەناڵ...">
+<div class="chips" id="chips">
+  <button data-filter="all" class="active" data-i18n="all">هەموو</button>
+  <button data-filter="fav" data-i18n="favs">⭐ دڵخوازەکان</button>
+  <button data-filter="recent" data-i18n="recent">🕘 دوایینەکان</button>
+  <button data-filter="Kurdish Channels" data-i18n="kurdish">کوردی</button>
+  <button data-filter="Iraq" data-i18n="iraq">عێراق</button>
+  <button data-filter="Italy" data-i18n="italy">ئیتاڵیا</button>
+</div>
+<div id="list"><div class="status" data-i18n="loading">کەناڵەکان دادەبەزن...</div></div>
+</div>
+
+<nav class="bottom" aria-label="Navigation">
+  <a href="./index.html"><span class="ico">🏠</span><span data-i18n="navHome">سەرەکی</span></a>
+  <a href="./page2.html" class="active"><span class="ico">📺</span><span>TV</span></a>
+  <a href="./page3.html"><span class="ico">💬</span><span data-i18n="navChat">چات</span></a>
+  <a href="./page4.html"><span class="ico">📚</span><span data-i18n="navStudy">پرسیار</span></a>
+  <a href="./page5.html"><span class="ico">🏆</span><span data-i18n="navExam">تاقیکردنەوە</span></a>
+</nav>
+
+<script>
+"use strict";
+const TEXT={
+ckb:{title:"📺 TV بە زیندوویی",desc:"کەناڵە کوردی، عێراقی و ئیتاڵییەکان. کەناڵێک هەڵبژێرە و سەیر بکە.",failed:"ئەم کەناڵە ئێستا کار ناکات 😔",retry:"دووبارە هەوڵ بدە",ad:"ڕیکلام",adTitle:"ڕیکلامی ڤیدیۆییەکەت لێرە",adDesc:"لە ژێر پلەیەری TV، لەبەر چاوی بینەران",adCta:"ڕیکلام بکە",search:"🔎 گەڕان بە ناوی کەناڵ...",all:"هەموو",favs:"⭐ دڵخوازەکان",recent:"🕘 دوایینەکان",kurdish:"کوردی",iraq:"عێراق",italy:"ئیتاڵیا",loading:"کەناڵەکان دادەبەزن...",channels:"کەناڵ",empty:"هیچ کەناڵێک نەدۆزرایەوە",loadFail:"کەناڵەکان دانەبەزین، ئینتەرنێتەکەت بپشکنە",navHome:"سەرەکی",navChat:"چات",navStudy:"پرسیار",navExam:"تاقیکردنەوە"},
+kmr:{title:"📺 TV ب زیندی",desc:"کەناڵێن کوردی، عێراقی و ئیتاڵی. کەناڵەکێ هەلبژێرە و سەیر بکە.",failed:"ئەڤ کەناڵ نوکە کار ناکەت 😔",retry:"دووبارە هەول بدە",ad:"ڕیکلام",adTitle:"ڕیکلاما ڤیدیۆیی یا تە ل ڤێرێ",adDesc:"ل ژێر پلەیەرێ TV، ل بەر چاڤێن بینەران",adCta:"ڕیکلام بکە",search:"🔎 ل ناڤێ کەناڵێ بگەڕێ...",all:"هەمی",favs:"⭐ دڵخواز",recent:"🕘 دویماهیک",kurdish:"کوردی",iraq:"عێراق",italy:"ئیتاڵیا",loading:"کەناڵ دهێنە دابەزاندن...",channels:"کەناڵ",empty:"چ کەناڵ نەهاتنە دیتن",loadFail:"کەناڵ دانەبەزین، ئینتەرنێتا خۆ بپشکنە",navHome:"سەرەکی",navChat:"چات",navStudy:"پرسیار",navExam:"تاقیکرن"},
+ar:{title:"📺 التلفزيون مباشرة",desc:"القنوات الكردية والعراقية والإيطالية. اختر قناة وشاهد.",failed:"هذه القناة لا تعمل الآن 😔",retry:"حاول مرة أخرى",ad:"إعلان",adTitle:"إعلانك بالفيديو هنا",adDesc:"تحت مشغّل التلفزيون، أمام المشاهدين",adCta:"أعلن الآن",search:"🔎 ابحث باسم القناة...",all:"الكل",favs:"⭐ المفضلة",recent:"🕘 الأخيرة",kurdish:"كردي",iraq:"العراق",italy:"إيطاليا",loading:"جارٍ تحميل القنوات...",channels:"قناة",empty:"لم يتم العثور على قنوات",loadFail:"لم يتم تحميل القنوات، تحقق من الإنترنت",navHome:"الرئيسية",navChat:"الدردشة",navStudy:"الأسئلة",navExam:"الاختبار"},
+fa:{title:"📺 تلویزیون زنده",desc:"کانال‌های کردی، عراقی و ایتالیایی. یک کانال انتخاب کن و تماشا کن.",failed:"این کانال الان کار نمی‌کند 😔",retry:"دوباره تلاش کن",ad:"تبلیغ",adTitle:"تبلیغ ویدیویی شما اینجا",adDesc:"زیر پخش‌کننده تلویزیون، جلوی چشم بینندگان",adCta:"تبلیغ کنید",search:"🔎 جستجو با نام کانال...",all:"همه",favs:"⭐ علاقه‌مندی‌ها",recent:"🕘 اخیر",kurdish:"کردی",iraq:"عراق",italy:"ایتالیا",loading:"کانال‌ها در حال بارگیری...",channels:"کانال",empty:"کانالی پیدا نشد",loadFail:"کانال‌ها بارگیری نشدند، اینترنت را بررسی کن",navHome:"اصلی",navChat:"گفت‌وگو",navStudy:"پرسش‌ها",navExam:"آزمون"},
+it:{title:"📺 TV in diretta",desc:"Canali curdi, iracheni e italiani. Scegli un canale e guarda.",failed:"Questo canale non funziona ora 😔",retry:"Riprova",ad:"Pubblicità",adTitle:"La tua pubblicità video qui",adDesc:"Sotto il lettore TV, davanti agli spettatori",adCta:"Pubblicizza",search:"🔎 Cerca un canale...",all:"Tutti",favs:"⭐ Preferiti",recent:"🕘 Recenti",kurdish:"Curdi",iraq:"Iraq",italy:"Italia",loading:"Caricamento canali...",channels:"canali",empty:"Nessun canale trovato",loadFail:"Canali non caricati, controlla la connessione",navHome:"Home",navChat:"Chat",navStudy:"Domande",navExam:"Esame"},
+en:{title:"📺 Live TV",desc:"Kurdish, Iraqi and Italian channels. Pick a channel and watch.",failed:"This channel is not working now 😔",retry:"Try again",ad:"Ad",adTitle:"Your video ad here",adDesc:"Under the TV player, in front of viewers",adCta:"Advertise",search:"🔎 Search channels...",all:"All",favs:"⭐ Favourites",recent:"🕘 Recent",kurdish:"Kurdish",iraq:"Iraq",italy:"Italy",loading:"Loading channels...",channels:"channels",empty:"No channels found",loadFail:"Channels did not load, check your connection",navHome:"Home",navChat:"Chat",navStudy:"Questions",navExam:"Exam"},
+tr:{title:"📺 Canlı TV",desc:"Kürt, Irak ve İtalyan kanalları. Bir kanal seç ve izle.",failed:"Bu kanal şu an çalışmıyor 😔",retry:"Tekrar dene",ad:"Reklam",adTitle:"Video reklamın burada",adDesc:"TV oynatıcının altında, izleyicilerin önünde",adCta:"Reklam ver",search:"🔎 Kanal ara...",all:"Tümü",favs:"⭐ Favoriler",recent:"🕘 Son izlenenler",kurdish:"Kürtçe",iraq:"Irak",italy:"İtalya",loading:"Kanallar yükleniyor...",channels:"kanal",empty:"Kanal bulunamadı",loadFail:"Kanallar yüklenemedi, bağlantını kontrol et",navHome:"Ana sayfa",navChat:"Sohbet",navStudy:"Sorular",navExam:"Sınav"},
+de:{title:"📺 Live-TV",desc:"Kurdische, irakische und italienische Sender. Wähle einen Sender und schau zu.",failed:"Dieser Sender funktioniert gerade nicht 😔",retry:"Erneut versuchen",ad:"Werbung",adTitle:"Deine Video-Werbung hier",adDesc:"Unter dem TV-Player, vor den Zuschauern",adCta:"Werben",search:"🔎 Sender suchen...",all:"Alle",favs:"⭐ Favoriten",recent:"🕘 Zuletzt",kurdish:"Kurdisch",iraq:"Irak",italy:"Italien",loading:"Sender werden geladen...",channels:"Sender",empty:"Keine Sender gefunden",loadFail:"Sender nicht geladen, Verbindung prüfen",navHome:"Start",navChat:"Chat",navStudy:"Fragen",navExam:"Prüfung"}
+};
+let lang=localStorage.getItem("kp_lang")||"ckb"; if(!TEXT[lang])lang="ckb";
+const $=id=>document.getElementById(id);
+const t=k=>TEXT[lang][k]||TEXT.ckb[k]||k;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(["it","en","tr","de"].includes(lang))?"ltr":"rtl";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);if(v)el.textContent=v;});
+  $("search").placeholder=t("search");
+  document.querySelectorAll("[data-lang]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.lang===lang);
+    b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("kp_lang",lang);applyLang();render();};
+  });
+}
+
+const GROUP_CODE={"Italy":"IT","United States":"US","Pakistan":"PK","Greece":"GR","Russia":"RU","Denmark":"DK","Iraq":"IQ","Finland":"FI","Belgium":"BE","France":"FR","Turkey":"TR","Germany":"DE","Mongolia":"MN","Canada":"CA","Switzerland":"CH","United Kingdom":"GB","Puerto Rico":"PR","Iran":"IR","United Arab Emirates":"AE","Albania":"AL","Guatemala":"GT","Korea":"KR","Afghanistan":"AF","China":"CN","日本 / Japan":"JP","Lebanon":"LB","Georgia":"GE","Portugal":"PT","Romania":"RO","India":"IN","Argentina":"AR","Qatar":"QA","Egypt":"EG","Austria":"AT","Slovenia":"SI","Bulgaria":"BG","Cyprus":"CY","Norway":"NO","Australia":"AU","Mexico":"MX","Philippines":"PH","Bangladesh":"BD","Colombia":"CO","Czechia":"CZ","El Salvador":"SV","Macau":"MO","Netherlands":"NL","South Africa":"ZA","Spain":"ES","Ukraine":"UA","Caribbean / Sint Maarten":"SX","Italy - VOD":"IT","Persian-language / Iran":"IR","UAE & Arab":"AE"};
+const GROUP_SPECIAL={
+"Kurdish Channels":{ckb:"کەناڵە کوردییەکان",kmr:"کەناڵێن کوردی",ar:"القنوات الكردية",fa:"کانال‌های کردی",it:"Canali curdi",en:"Kurdish Channels",tr:"Kürt Kanalları",de:"Kurdische Sender"},
+"Live Events":{ckb:"ڕووداوە زیندووەکان",kmr:"ڕووداوێن زیندی",ar:"أحداث مباشرة",fa:"رویدادهای زنده",it:"Eventi in diretta",en:"Live Events",tr:"Canlı Etkinlikler",de:"Live-Events"},
+"Movies":{ckb:"فیلمەکان",kmr:"فیلم",ar:"أفلام",fa:"فیلم‌ها",it:"Film",en:"Movies",tr:"Filmler",de:"Filme"},
+"International / country not identified":{ckb:"نێودەوڵەتی",kmr:"ناڤدەولەتی",ar:"دولي",fa:"بین‌المللی",it:"Internazionali",en:"International",tr:"Uluslararası",de:"International"},
+"International / Unknown":{ckb:"نێودەوڵەتی",kmr:"ناڤدەولەتی",ar:"دولي",fa:"بین‌المللی",it:"Internazionali",en:"International",tr:"Uluslararası",de:"International"},
+"Italy - VOD":{ckb:"ئیتاڵیا — VOD",kmr:"ئیتاڵیا — VOD",ar:"إيطاليا — VOD",fa:"ایتالیا — VOD",it:"Italia — VOD",en:"Italy — VOD",tr:"İtalya — VOD",de:"Italien — VOD"},
+"Persian-language / Iran":{ckb:"فارسی / ئێران",kmr:"فارسی / ئێران",ar:"فارسي / إيران",fa:"فارسی / ایران",it:"Persiano / Iran",en:"Persian / Iran",tr:"Farsça / İran",de:"Persisch / Iran"},
+"UAE & Arab":{ckb:"ئیمارات و عەرەبی",kmr:"ئیمارات و عەرەبی",ar:"الإمارات والعرب",fa:"امارات و عربی",it:"Emirati e arabi",en:"UAE & Arab",tr:"BAE ve Arap",de:"VAE & Arabisch"},
+"Caribbean / Sint Maarten":{ckb:"کاریبی / سینت مارتن",kmr:"کاریبی / سینت مارتن",ar:"الكاريبي / سينت مارتن",fa:"کارائیب / سینت مارتن",it:"Caraibi / Sint Maarten",en:"Caribbean / Sint Maarten",tr:"Karayipler / Sint Maarten",de:"Karibik / Sint Maarten"}};
+const LOCALE={ckb:"ckb",kmr:"ckb",ar:"ar",fa:"fa",it:"it",en:"en",tr:"tr",de:"de"};
+function groupName(g){
+  if(GROUP_SPECIAL[g])return GROUP_SPECIAL[g][lang]||g;
+  const code=GROUP_CODE[g]; if(!code)return g;
+  try{return new Intl.DisplayNames([LOCALE[lang]],{type:"region"}).of(code)||g;}catch(e){return g;}
+}
+let channels=[],groups=[],filter="all",query="";
+const FALLBACK=[{"name": "ABNsat (720p)", "group": "Iraq", "logo": "", "url": "https://mediaserver.abnvideos.com/streams/abnsat.m3u8"}, {"name": "Afaq TV", "group": "Iraq", "logo": "", "url": "https://stream.afaq.iq/live/channel/afaqtv/playlist.m3u8"}, {"name": "Afarin Baxcha (1080p)", "group": "Iraq", "logo": "", "url": "https://5dcabf026b188.streamlock.net/afarinTV/livestream/playlist.m3u8"}, {"name": "Afarin TV (720p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://65f16f0fdfc51.streamlock.net/afarinTV/livestream/playlist.m3u8"}, {"name": "Al Iraqia (1080p)", "group": "Iraq", "logo": "", "url": "https://imn-live.esite-lab.com/hls/iraqia-general.m3u8"}, {"name": "Al Iraqia Kurdish (720p)", "group": "Iraq", "logo": "", "url": "https://imn-live.esite-lab.com/hls/iraqia-kurdish.m3u8"}, {"name": "Al Iraqia News (720p)", "group": "Iraq", "logo": "", "url": "https://imn-live.esite-lab.com/hls/iraqia-news.m3u8"}, {"name": "Al Iraqia Sport (720p)", "group": "Iraq", "logo": "", "url": "https://imn-live.esite-lab.com/hls/iraqia-sports-1.m3u8"}, {"name": "Al Janoub TV", "group": "Iraq", "logo": "", "url": "https://live.alissahost.net/hls/test.m3u8"}, {"name": "Al Rasheed TV (1080p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://media1.livaat.com/static/AL-RASHEED-HD/playlist.m3u8"}, {"name": "Al Sharqiya (1080p)", "group": "Iraq", "logo": "", "url": "http://185.9.2.18/chid_144/index.m3u8"}, {"name": "Al Sharqiya (1080p)", "group": "Iraq", "logo": "", "url": "https://indexforce.com/tvhighres/mystream/playlist.m3u8"}, {"name": "Al Sharqiya News (1080p)", "group": "Iraq", "logo": "", "url": "https://indexforce.com/newshighres/mystream/playlist.m3u8"}, {"name": "Al-Aimma TV (1080p)", "group": "Iraq", "logo": "", "url": "https://alaimma.tv/live/index.m3u8"}, {"name": "Al-Jawadain TV (1080p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://live.aljawadain.org/live/aljawadaintv/playlist.m3u8"}, {"name": "Al-Naeem TV", "group": "Iraq", "logo": "", "url": "http://37.238.136.61/hls/stream.m3u8"}, {"name": "Alabbassia TV (1080p)", "group": "Iraq", "logo": "", "url": "https://stream.alabbassia.com/live/alabbassia/index.m3u8"}, {"name": "Alawla TV (1080p)", "group": "Iraq", "logo": "", "url": "https://live.alawla.tv/hls/stream.m3u8"}, {"name": "Alghadeer TV (1080p)", "group": "Iraq", "logo": "", "url": "https://sd343444.vodu.store:3356/live/Alghadeer/index.m3u8"}, {"name": "Alquran (1080p)", "group": "Iraq", "logo": "", "url": "https://ktvlive.online/stream/hls/ch1.m3u8"}, {"name": "Amozhgary TV", "group": "Iraq", "logo": "", "url": "https://app-live.org/live/3268334b/index.m3u8"}, {"name": "Anwar TV2 (720p)", "group": "Iraq", "logo": "", "url": "https://cloud.odysee.live/content/f92670235a1ce2bce4cf77671cc4dcc2188baa1d/master.m3u8"}, {"name": "AVA Media (1080p)", "group": "Iraq", "logo": "", "url": "http://hlspackager.akamaized.net/live/DB/AVA_TV/HLS/AVA_TV-avc1_2500000=10002,mp4a_128000=20000.m3u8"}, {"name": "AVA Media (1080p)", "group": "Iraq", "logo": "", "url": "https://ava002.xyz/upload/images/1080.m3u8"}, {"name": "Avar TV (1080p)", "group": "Iraq", "logo": "", "url": "https://avr.host247.net/live/AvarTv/playlist.m3u8"}, {"name": "BeitolAbbas TV Channel (720p)", "group": "Iraq", "logo": "", "url": "https://live.beitolabbas.tv/live/beitolabbastv.m3u8"}, {"name": "Channel 8 Kurdish (720p)", "group": "Iraq", "logo": "", "url": "https://live.channel8.com/Channel8-Kurdish/index.fmp4.m3u8"}, {"name": "Dijlah TV (1080p)", "group": "Iraq", "logo": "", "url": "https://ghaasiflu.online/Dijlah/index.m3u8"}, {"name": "EmanTv (1080p)", "group": "Iraq", "logo": "", "url": "https://avr.host247.net/live/emantv/playlist.m3u8"}, {"name": "FarmodaTV (1080p)", "group": "Iraq", "logo": "", "url": "https://avr.host247.net/live/FarmodaTV/playlist.m3u8"}, {"name": "Imam Hussein TV 1 (1080p)", "group": "Iraq", "logo": "", "url": "http://fa.imamhossaintv.com/live/ih1.m3u8"}, {"name": "Imam Hussein TV 1 (1080p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://live.imamhossaintv.com/live/ih1.m3u8"}, {"name": "Imam Hussein TV 2 (1080p)", "group": "Iraq", "logo": "", "url": "http://ar.imamhossaintv.com/live/ih2.m3u8"}, {"name": "Imam Hussein TV 2 (1080p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://live.imamhossaintv.com/live/ih2.m3u8"}, {"name": "Imam Hussein TV 3 (1080p)", "group": "Iraq", "logo": "", "url": "http://en.imamhossaintv.com/live/ih3.m3u8"}, {"name": "Imam Hussein TV 3 (1080p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://live.imamhossaintv.com/live/ih3.m3u8"}, {"name": "Imam Hussein TV 4 (1080p)", "group": "Iraq", "logo": "", "url": "http://ur.imamhossaintv.com/live/ih4.m3u8"}, {"name": "Imam Hussein TV 4 (1080p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://live.imamhossaintv.com/live/ih4.m3u8"}, {"name": "Imam Hussein TV 5 (720p)", "group": "Iraq", "logo": "", "url": "http://live.al-zahratv.com/live/playlist.m3u8"}, {"name": "Imam Hussein TV 6 (1080p)", "group": "Iraq", "logo": "", "url": "http://live.imamhossaintv.com/live/ih6.m3u8"}, {"name": "iNEWS TV (1080p)", "group": "Iraq", "logo": "", "url": "https://live.i-news.tv/hls/stream.m3u8"}, {"name": "Iraq Future (480p)", "group": "Iraq", "logo": "", "url": "https://viewmedia7219.bozztv.com/wmedia/viewmedia100/web_040/Stream/playlist.m3u8"}, {"name": "Ishtar TV (1080p)", "group": "Iraq", "logo": "", "url": "https://stream.ishtartv.com/live/iShtarHD/playlist.m3u8"}, {"name": "Karbala Documentary", "group": "Iraq", "logo": "", "url": "https://ktvlive.online/stream/hls/ch3.m3u8"}, {"name": "Kurdistan 24 (1080p)", "group": "Iraq", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/K24/HLS/K24.m3u8"}, {"name": "Kurdsat (1080p)", "group": "Iraq", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_HD/HLS/KURDSAT_HD.m3u8"}, {"name": "Kurdsat (576p)", "group": "Iraq", "logo": "", "url": "http://185.9.2.18/chid_1/index.m3u8"}, {"name": "Kurdsat News (1080p)", "group": "Iraq", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/KURDSAT_NEWS/HLS/KURDSAT_NEWS.m3u8"}, {"name": "MahdawiounTV (1080p) [Geo-blocked]", "group": "Iraq", "logo": "", "url": "https://live.mahdawioun.tv/stream/mahdawioun/playlist.m3u8"}, {"name": "Manu Chat", "group": "Iraq", "logo": "", "url": "https://vmi747311.contaboserver.net/hls/livetv.m3u8"}, {"name": "Marjaeyat TV Arabic (1080p)", "group": "Iraq", "logo": "", "url": "https://livefa.marjaeyattv.com/mtv_ar/playlist.m3u8"}, {"name": "Marjaeyat TV English (1080p)", "group": "Iraq", "logo": "", "url": "https://livefa.marjaeyattv.com/mtv_en/playlist.m3u8"}, {"name": "Marjaeyat TV Persian (240p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://livefa.marjaeyattv.com/mtv_fa/playlist.m3u8"}, {"name": "MBC Iraq (1080p)", "group": "Iraq", "logo": "", "url": "https://shd-gcp-live.edgenextcdn.net/live/bitmovin-mbc-iraq/e38c44b1b43474e1c39cb5b90203691e/index.m3u8"}, {"name": "Mixkurdy (1080p)", "group": "Iraq", "logo": "", "url": "https://avr.host247.net/live/Mix-kurdy/playlist.m3u8"}, {"name": "NRT Sport", "group": "Iraq", "logo": "", "url": "https://andam.uk/ytlive/nrtsport/index.m3u8"}, {"name": "NRT TV (720p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://media.streambrothers.com:1936/8226/8226/playlist.m3u8"}, {"name": "Payam TV (1080p)", "group": "Iraq", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/PAYAM_TV/HLS/PAYAM_TV.m3u8"}, {"name": "Payam TV (720p) [Not 24/7]", "group": "Iraq", "logo": "", "url": "https://media2.streambrothers.com:1936/8218/8218/playlist.m3u8"}, {"name": "Rudaw TV (1080p)", "group": "Iraq", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/RUDAW/HLS/RUDAW.m3u8"}, {"name": "Rudaw TV (1080p)", "group": "Iraq", "logo": "", "url": "https://live.rudaw.net/hls/rudaw-tv/master.m3u8"}, {"name": "Samarra TV (720p)", "group": "Iraq", "logo": "", "url": "https://live.samarra.tv/samarra/ngrp:live_abr/playlist.m3u8"}, {"name": "Samarra TV", "group": "Iraq", "logo": "", "url": "https://live.bradosti.net/live/samaraweb_playlist.m3u8"}, {"name": "Samarra TV", "group": "Iraq", "logo": "", "url": "https://samarra.tv/proxy.php/hls/main3/playlist.m3u8"}, {"name": "Shams TV (1080p)", "group": "Iraq", "logo": "", "url": "https://stream.shams.tv/hls/stream.m3u8"}, {"name": "UTV (1080p)", "group": "Iraq", "logo": "", "url": "https://utviraqi-live.lg.mncdn.com/utviraqi-live/64c80359/index.m3u8"}, {"name": "Waar TV (1080p)", "group": "Iraq", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/WAAR_HD/HLS/WAAR_HD.m3u8"}, {"name": "Waar TV (1080p)", "group": "Iraq", "logo": "", "url": "https://live.kwikmotion.com/waarmedialive/waarmedia.smil/waarmediapublish/waarmedia_source/chunks.m3u8"}, {"name": "Zagros TV (1080p)", "group": "Iraq", "logo": "", "url": "https://hlspackager.akamaized.net/live/DB/ZAGROS_TV/HLS/ZAGROS_TV.m3u8"}, {"name": "ZAROK KURMANÎ", "group": "Kurdish Channels", "logo": "", "url": "https://zindikurmanci.zaroktv.com.tr/hls/stream.m3u8"}, {"name": "ZAROK SORANÎ", "group": "Kurdish Channels", "logo": "", "url": "https://zindisorani.zaroktv.com.tr/hls/stream.m3u8"}, {"name": "ZAGROS TV", "group": "Kurdish Channels", "logo": "", "url": "https://5a3ed7a72ed4b.streamlock.net/zagrostv/SMIL:myStream.smil/playlist.m3u8"}, {"name": "KURDMAX SHOW", "group": "Kurdish Channels", "logo": "", "url": "https://6476e46b58f91.streamlock.net/liveTrans/SHOW1/playlist.m3u8"}, {"name": "KURDMAX SORANÎ", "group": "Kurdish Channels", "logo": "", "url": "https://6476e46b58f91.streamlock.net/liveTrans/KurdmaxS0rani!/playlist.m3u8"}, {"name": "KURDMAX MUSIC", "group": "Kurdish Channels", "logo": "", "url": "https://6476e46b58f91.streamlock.net/music/livestream/playlist.m3u8"}, {"name": "RÛDAW TV", "group": "Kurdish Channels", "logo": "", "url": "https://svs.itworkscdn.net/rudawlive/rudawlive.smil/playlist.m3u8"}, {"name": "ROJAVA TV", "group": "Kurdish Channels", "logo": "", "url": "https://iko-streamline-live1.akamaized.net/RojavaTV/master.m3u8"}, {"name": "RONAHI TV", "group": "Kurdish Channels", "logo": "", "url": "https://iko-streamline-live1.akamaized.net/RonahiTV/master.m3u8"}, {"name": "KURD CHANNEL", "group": "Kurdish Channels", "logo": "", "url": "https://kurd-channel.ikoflix.com/hls/stream_2.m3u8"}, {"name": "KURDISTAN 24", "group": "Kurdish Channels", "logo": "", "url": "https://d1x82nydcxndze.cloudfront.net/live/index.m3u8"}, {"name": "KURDISTAN TV", "group": "Kurdish Channels", "logo": "", "url": "https://5a3ed7a72ed4b.streamlock.net/live/SMIL:myStream.smil/playlist.m3u8"}, {"name": "KURDSAT", "group": "Kurdish Channels", "logo": "", "url": "https://kurdsat.akamaized.net/hls/kurdsat.m3u8"}, {"name": "KURDSAT NEWS", "group": "Kurdish Channels", "logo": "", "url": "https://iko-streamline-live1.akamaized.net/KurdsatNews/master.m3u8"}, {"name": "GELÎ KURDISTAN TV", "group": "Kurdish Channels", "logo": "", "url": "https://live.bradosti.net/live/GaliKurdistan/index.m3u8"}, {"name": "KOMALA TV", "group": "Kurdish Channels", "logo": "", "url": "https://live.tvkomala.com/live/komala/chunks.m3u8"}, {"name": "WELAT TV", "group": "Kurdish Channels", "logo": "", "url": "http://stream.welattv.net:1935/welat/tv/.m3u8"}, {"name": "JÎN TV", "group": "Kurdish Channels", "logo": "", "url": "https://live.jintv.org/medialive/jintv.m3u8"}, {"name": "MEDYA HABER", "group": "Kurdish Channels", "logo": "", "url": "https://iko-streamline-live1.akamaized.net/MedyaHaber/master.m3u8"}];
+let favs=new Set(JSON.parse(localStorage.getItem("kp_tv_favs")||"[]"));
+let recent=JSON.parse(localStorage.getItem("kp_tv_recent")||"[]");
+async function loadChannels(){
+  try{
+    let text=null;
+    for(const src of ["./channels.m3u","https://ismaelkurdpatente.com/channels.m3u"]){
+      try{const res=await fetch(src,{cache:"default"});if(res.ok){text=await res.text();break;}}catch(e){}
+    }
+    if(!text){channels=FALLBACK;buildGroups();render();return;}
+    let cur=null;
+    for(const raw of text.split(/\r?\n/)){
+      const ln=raw.trim();
+      if(ln.startsWith("#EXTINF")){
+        const attrs={}; for(const m of ln.matchAll(/([\w-]+)="([^"]*)"/g))attrs[m[1]]=m[2];
+        cur={name:ln.slice(ln.lastIndexOf(",")+1).trim(),group:attrs["group-title"]||"Other",logo:attrs["tvg-logo"]||""};
+      }else if(ln&&!ln.startsWith("#")&&cur){cur.url=ln;channels.push(cur);cur=null;}
+    }
+    buildGroups();render();
+  }catch(e){channels=FALLBACK;buildGroups();render();}
+}
+function buildGroups(){
+    const map=new Map();
+    for(const c of channels){if(!map.has(c.group))map.set(c.group,[]);map.get(c.group).push(c);}
+    const first=["Kurdish Channels","Iraq","Italy"];
+    groups=[...map.entries()].sort((a,b)=>{
+      const ia=first.indexOf(a[0]),ib=first.indexOf(b[0]);
+      if(ia>-1||ib>-1)return (ia<0?99:ia)-(ib<0?99:ib);
+      return b[1].length-a[1].length;
+    });
+}
+function chanHtml(c){
+  const fav=favs.has(c.url)?" on":"";
+  const warn=c.url.startsWith("http://")?`<span class="warn">http</span>`:"";
+  const logo=c.logo?`<img loading="lazy" src="${esc(c.logo)}" alt="" onerror="this.outerHTML='<span class=ph>📺</span>'">`:`<span class="ph">📺</span>`;
+  return `<div class="chan" data-url="${esc(c.url)}" data-name="${esc(c.name)}">${logo}
+    <span class="name">${esc(c.name)}</span>${warn}
+    <button class="fav${fav}" data-fav="${esc(c.url)}" aria-label="⭐">★</button></div>`;
+}
+function render(){
+  const list=$("list");
+  let pool=channels;
+  if(filter==="fav")pool=channels.filter(c=>favs.has(c.url));
+  else if(filter==="recent")pool=recent.map(u=>channels.find(c=>c.url===u)).filter(Boolean);
+  else if(filter!=="all")pool=channels.filter(c=>c.group===filter);
+  if(query)pool=pool.filter(c=>c.name.toLowerCase().includes(query));
+  if(!pool.length){list.innerHTML=`<div class="status">${esc(t("empty"))}</div>`;return;}
+  if(filter!=="all"||query){
+    list.innerHTML=`<div class="group open"><div class="channels" style="display:block;padding-top:2px">${pool.slice(0,300).map(chanHtml).join("")}</div></div>`;
+  }else{
+    list.innerHTML=groups.map(([g,cs],i)=>`<div class="group${i===0?" open":""}" data-group="${esc(g)}">
+      <button><span>📺 ${esc(groupName(g))}</span><span class="count">${cs.length} ${esc(t("channels"))}</span><span class="chev">▾</span></button>
+      <div class="channels">${i===0?cs.map(chanHtml).join(""):""}</div></div>`).join("");
+    list.querySelectorAll(".group>button").forEach(btn=>btn.onclick=()=>{
+      const box=btn.parentElement,wasOpen=box.classList.contains("open");
+      box.classList.toggle("open");
+      if(!wasOpen&&!box.querySelector(".chan")){
+        const cs=groups.find(([g])=>g===box.dataset.group)[1];
+        box.querySelector(".channels").innerHTML=cs.map(chanHtml).join("");
+        bindChannels(box);
+      }
+    });
+  }
+  bindChannels(list);
+}
+function bindChannels(root){
+  root.querySelectorAll(".chan").forEach(el=>el.onclick=e=>{
+    if(e.target.closest("[data-fav]"))return;
+    play(el.dataset.url,el.dataset.name);
+  });
+  root.querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{
+    const u=b.dataset.fav;
+    favs.has(u)?favs.delete(u):favs.add(u);
+    localStorage.setItem("kp_tv_favs",JSON.stringify([...favs]));
+    b.classList.toggle("on");
+    if(filter==="fav")render();
+  });
+}
+$("search").oninput=e=>{query=e.target.value.trim().toLowerCase();render();};
+$("chips").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  filter=b.dataset.filter;
+  $("chips").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
+  render();
+});
+let hls=null,current=null,hlsLoading=null;
+function loadHls(){
+  if(window.Hls)return Promise.resolve();
+  if(hlsLoading)return hlsLoading;
+  hlsLoading=new Promise((res,rej)=>{
+    const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js";
+    s.onload=res;s.onerror=rej;document.head.appendChild(s);
+  });
+  return hlsLoading;
+}
+async function play(url,name){
+  current={url,name};
+  const video=$("video");
+  $("player").classList.add("show");
+  $("playerMsg").classList.remove("show");
+  $("nowPlaying").textContent=name;
+  $("player").scrollIntoView({behavior:"smooth",block:"start"});
+  recent=[url,...recent.filter(u=>u!==url)].slice(0,20);
+  localStorage.setItem("kp_tv_recent",JSON.stringify(recent));
+  stopStream();
+  const fail=()=>$("playerMsg").classList.add("show");
+  try{
+    if(video.canPlayType("application/vnd.apple.mpegurl")||!url.includes(".m3u8")){
+      video.src=url;
+    }else{
+      await loadHls();
+      if(window.Hls&&Hls.isSupported()){
+        hls=new Hls({maxBufferLength:20});
+        hls.loadSource(url);hls.attachMedia(video);
+        hls.on(Hls.Events.ERROR,(ev,data)=>{if(data.fatal)fail();});
+      }else video.src=url;
+    }
+    video.onerror=fail;
+    await video.play().catch(()=>{});
+  }catch(e){fail();}
+}
+function stopStream(){
+  const video=$("video");
+  if(hls){hls.destroy();hls=null;}
+  video.pause();video.removeAttribute("src");video.load();
+}
+$("closePlayer").onclick=()=>{stopStream();$("player").classList.remove("show");};
+$("retry").onclick=()=>{if(current)play(current.url,current.name);};
+applyLang();loadChannels();
+</script>
+</body>
+</html>

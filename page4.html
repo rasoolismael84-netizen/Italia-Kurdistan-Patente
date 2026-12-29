@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>پرسیارەکان — KURDISTAN PATENTE DI GUIDA</title>
+<meta name="description" content="7,020 پرسیاری فەرمیی پاتەنتەی ئیتاڵیا بە 25 بەش، بە وەرگێڕانی کوردی.">
+<meta name="theme-color" content="#06231a">
+<style>
+:root{--bg:#04150f;--bg2:#06231a;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);
+--text:#f4f7f2;--muted:#a9bcae;--gold:#e8c85a;--radius:22px;--nav-h:78px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);
+background:radial-gradient(900px 480px at 85% -80px,rgba(232,200,90,.16),transparent 60%),
+linear-gradient(180deg,var(--bg2),var(--bg) 340px);min-height:100vh;
+padding-bottom:calc(var(--nav-h) + 26px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 8px}
+a{color:inherit;text-decoration:none}
+header{display:flex;flex-direction:column;gap:13px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:25px;flex:none;
+background:linear-gradient(145deg,#0d3a2a,#07271c);border:1px solid rgba(232,200,90,.45)}
+.logo{direction:ltr}.logo .flag{width:64px;height:auto;display:block;margin-bottom:6px;border-radius:5px}
+.logo svg.title{width:min(400px,70vw);height:auto;display:block}
+.logo svg.title text{fill:#fff;font-family:system-ui,Arial,sans-serif;font-weight:900;font-size:44px}
+.brand small{color:var(--gold);letter-spacing:.14em;font-size:10px;font-weight:700}
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.langs button{border:1px solid rgba(232,200,90,.45);background:rgba(255,255,255,.08);color:var(--text);
+border-radius:13px;padding:11px 4px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.langs button.active{background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;border-color:transparent}
+.hero{margin-top:18px}.hero h2{font-size:27px;margin:0 0 7px}
+.hero p{color:var(--muted);line-height:1.9;margin:0;font-size:14.5px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:16px}
+.modes button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:17px;
+padding:14px 6px;font:inherit;font-size:14px;font-weight:850;cursor:pointer;line-height:1.7}
+.modes button.active{background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;border-color:transparent}
+.ad{position:relative;border-radius:var(--radius);margin-top:16px;border:1px solid rgba(232,200,90,.35);
+background:linear-gradient(135deg,rgba(232,200,90,.17),rgba(47,191,113,.10));min-height:104px}
+.ad .tag{position:absolute;top:11px;inset-inline-start:12px;font-size:10.5px;font-weight:900;color:#173323;
+background:linear-gradient(145deg,#f6dc83,#d7b43e);padding:3px 9px;border-radius:999px}
+.ad .inner{padding:32px 18px 16px;display:flex;align-items:center;gap:14px}
+.ad h4{margin:0 0 4px;font-size:16.5px}.ad p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
+.ad .cta{margin-inline-start:auto;flex:none;background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;
+font-weight:900;font-size:13.5px;padding:11px 15px;border-radius:13px}
+.chapter{display:flex;align-items:center;gap:13px;width:100%;text-align:start;border:1px solid var(--line);
+background:var(--card);color:var(--text);border-radius:19px;padding:15px;margin-top:10px;font:inherit;cursor:pointer}
+.chapter .num{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;font-weight:900;
+background:linear-gradient(145deg,#0d3a2a,#07271c);border:1px solid rgba(232,200,90,.45);color:var(--gold)}
+.chapter .info{flex:1;min-width:0}
+.chapter .name{font-weight:800;font-size:14.5px;line-height:1.6;direction:ltr;text-align:left}
+.chapter .sub{color:var(--muted);font-size:12.5px;margin-top:3px}
+.bar{height:7px;border-radius:99px;background:rgba(255,255,255,.1);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#2fbf71,#e8c85a);border-radius:99px}
+.study{display:none;margin-top:16px}
+.study.show{display:block}
+.qcard{border:1px solid var(--line);background:var(--card);border-radius:var(--radius);padding:20px}
+.qmeta{display:flex;gap:8px;color:var(--muted);font-size:12.5px;font-weight:750;margin-bottom:12px}
+.qmeta .qid{margin-inline-start:auto;color:var(--gold)}
+.qimg{display:none;max-width:210px;width:55%;margin:0 auto 14px;border-radius:16px;background:#fff;padding:8px}
+.qit{direction:ltr;text-align:left;font-size:19px;font-weight:750;line-height:1.65}
+.qtr{margin-top:13px;color:#d9e6da;line-height:1.95;font-size:15.5px;border-top:1px dashed var(--line);padding-top:12px}
+.tools{display:flex;gap:8px;margin-top:14px}
+.tools button{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);
+border-radius:12px;padding:9px 13px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.answers button{border:0;border-radius:19px;padding:19px;font:inherit;font-size:19px;font-weight:950;cursor:pointer}
+#btnVero{background:linear-gradient(145deg,#2fbf71,#178a4c);color:#fff}
+#btnFalso{background:linear-gradient(145deg,#e05252,#b52b2b);color:#fff}
+.answers button:disabled{opacity:.45}
+.explain{display:none;margin-top:14px;border-radius:17px;padding:15px 17px;line-height:1.95;
+background:rgba(232,200,90,.10);border:1px solid rgba(232,200,90,.45);font-size:14.5px}
+.explain.show{display:block}
+.explain b{color:var(--gold)}
+.explain .word{display:inline-block;background:rgba(255,255,255,.08);border:1px solid var(--line);
+border-radius:999px;padding:2px 10px;margin:3px 2px;font-size:13px}
+.feedback{display:none;margin-top:14px;border-radius:17px;padding:15px 17px;line-height:1.9;font-weight:800}
+.feedback.ok{display:block;background:rgba(47,191,113,.16);border:1px solid rgba(47,191,113,.5)}
+.feedback.bad{display:block;background:rgba(224,82,82,.14);border:1px solid rgba(224,82,82,.5)}
+.next{width:100%;margin-top:13px;border:0;border-radius:17px;padding:16px;font:inherit;font-size:16px;
+font-weight:950;background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;cursor:pointer;display:none}
+.back{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:13px;
+padding:10px 15px;font:inherit;font-weight:850;cursor:pointer;margin-bottom:12px}
+.status{color:var(--muted);text-align:center;padding:24px;line-height:1.9}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,1fr);
+gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+background:rgba(3,20,14,.94);border-top:1px solid rgba(232,200,90,.35);backdrop-filter:blur(16px)}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:16px;
+color:#ffeeb0;font-size:11.5px;font-weight:800}
+nav.bottom a .ico{font-size:21px;line-height:1.15}
+nav.bottom a.active{background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323}
+@media (min-width:600px){nav.bottom{left:50%;right:auto;width:min(100%,560px);transform:translateX(-50%);border-radius:24px 24px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark">📚</div>
+    <div class="logo">
+      <svg class="flag" viewBox="0 0 90 60" role="img" aria-label="ئاڵای کوردستان">
+      <rect width="90" height="20" fill="#ed2024"/><rect y="20" width="90" height="20" fill="#ffffff"/>
+      <rect y="40" width="90" height="20" fill="#278e43"/>
+      <g fill="#febd11"><circle cx="45" cy="30" r="7"/><g id="rays4"><path d="M45 15l2.2 7h-4.4z"/></g>
+      <use href="#rays4" transform="rotate(30 45 30)"/><use href="#rays4" transform="rotate(60 45 30)"/>
+      <use href="#rays4" transform="rotate(90 45 30)"/><use href="#rays4" transform="rotate(120 45 30)"/>
+      <use href="#rays4" transform="rotate(150 45 30)"/><use href="#rays4" transform="rotate(180 45 30)"/>
+      <use href="#rays4" transform="rotate(210 45 30)"/><use href="#rays4" transform="rotate(240 45 30)"/>
+      <use href="#rays4" transform="rotate(270 45 30)"/><use href="#rays4" transform="rotate(300 45 30)"/>
+      <use href="#rays4" transform="rotate(330 45 30)"/></g></svg>
+      <svg class="title" viewBox="0 0 560 118" role="img" aria-label="KURDISTAN PATENTE DI GUIDA">
+      <text x="0" y="46" textLength="560" lengthAdjust="spacingAndGlyphs">KURDISTAN</text>
+      <text x="0" y="104" textLength="560" lengthAdjust="spacingAndGlyphs">PATENTE DI GUIDA</text></svg>
+      <small>ITALIA • KURDISTAN</small>
+    </div>
+  </div>
+  <div class="langs" id="langs">
+    <button data-lang="ckb" class="active">سۆرانی</button><button data-lang="kmr">بادینی</button>
+    <button data-lang="ar">عربي</button><button data-lang="fa">فارسی</button>
+    <button data-lang="it">Italiano</button><button data-lang="en">English</button>
+    <button data-lang="tr">Türkçe</button><button data-lang="de">Deutsch</button>
+  </div>
+</header>
+
+<div id="home">
+<section class="hero"><h2 data-i18n="title">📚 پرسیارەکان</h2>
+<p data-i18n="desc">7,020 پرسیاری فەرمیی ئێستا، بە 25 بەشی وەزارەت. هەر ڕۆژ بەشێک بخوێنە.</p></section>
+
+<div class="modes" id="modes">
+  <button data-mode="true" class="active" data-i18n="modeTrue">✅ تەنها ڕاستەکان</button>
+  <button data-mode="all" data-i18n="modeAll">📖 هەموو پرسیارەکان</button>
+  <button data-mode="errors" data-i18n="modeErrors">❌ هەڵەکانم</button>
+</div>
+
+
+<div id="chapters"><button class="chapter" data-topic="1"><span class="num">1</span><span class="info"><span class="name">Segnali di indicazione</span><div class="sub">598 پرسیار • 281 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="2"><span class="num">2</span><span class="info"><span class="name">Segnali di obbligo</span><div class="sub">423 پرسیار • 197 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="3"><span class="num">3</span><span class="info"><span class="name">Pannelli integrativi dei segnali</span><div class="sub">260 پرسیار • 123 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="4"><span class="num">4</span><span class="info"><span class="name">Segnali complementari; segnali temporanei e di cantiere</span><div class="sub">178 پرسیار • 83 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="5"><span class="num">5</span><span class="info"><span class="name">Esempi di precedenza (ordine di precedenza agli incroci)</span><div class="sub">414 پرسیار • 210 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="6"><span class="num">6</span><span class="info"><span class="name">Segnalazioni semaforiche; segnalazioni degli agenti del traffico</span><div class="sub">251 پرسیار • 117 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="7"><span class="num">7</span><span class="info"><span class="name">Segnaletica orizzontale; segni sugli ostacoli</span><div class="sub">257 پرسیار • 130 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="8"><span class="num">8</span><span class="info"><span class="name">Segnali di pericolo</span><div class="sub">658 پرسیار • 321 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="9"><span class="num">9</span><span class="info"><span class="name">Segnali di precedenza</span><div class="sub">242 پرسیار • 119 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="10"><span class="num">10</span><span class="info"><span class="name">Segnali di divieto</span><div class="sub">497 پرسیار • 242 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="11"><span class="num">11</span><span class="info"><span class="name">Definizioni stradali e di traffico; definizioni e classificazione dei veicoli; doveri del conducente nell'uso della strada -</span><div class="sub">516 پرسیار • 263 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="12"><span class="num">12</span><span class="info"><span class="name">Norme sulla circol. dei veicoli; pos. dei veicoli sulla carreggiata; cambio di direz. di corsia (svolta); comp. in presenza di</span><div class="sub">374 پرسیار • 196 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="13"><span class="num">13</span><span class="info"><span class="name">Ingombro della carreggiata; segnalazione di veicolo fermo; norme sulla circolazione in autostrada e strade extraurbane</span><div class="sub">318 پرسیار • 171 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="14"><span class="num">14</span><span class="info"><span class="name">Uso delle luci; uso dei dispositivi acustici; spie e simboli</span><div class="sub">174 پرسیار • 90 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="15"><span class="num">15</span><span class="info"><span class="name">Limiti di velocità; pericolo e intralcio alla circolazione; comportamenti ai passaggi a livello</span><div class="sub">251 پرسیار • 142 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="16"><span class="num">16</span><span class="info"><span class="name">Distanza di sicurezza</span><div class="sub">134 پرسیار • 65 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="17"><span class="num">17</span><span class="info"><span class="name">Norme sul sorpasso</span><div class="sub">155 پرسیار • 81 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="18"><span class="num">18</span><span class="info"><span class="name">Fermata, sosta, arresto e partenza</span><div class="sub">183 پرسیار • 108 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="19"><span class="num">19</span><span class="info"><span class="name">Dispositivi di equipaggiamento: funzione ed uso; cinture di sicurezza e sistemi di ritenuta per bambini; casco protettivo;</span><div class="sub">133 پرسیار • 68 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="20"><span class="num">20</span><span class="info"><span class="name">Patenti di guida; documenti di circolazione del veicolo; obbligo verso funzionari ed agenti; sistema sanzionatorio; patente a</span><div class="sub">208 پرسیار • 103 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="21"><span class="num">21</span><span class="info"><span class="name">Comportamenti per prevenire incidenti stradali; comportamento in caso di incidente stradale; peculiarità della guida di</span><div class="sub">126 پرسیار • 65 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="22"><span class="num">22</span><span class="info"><span class="name">Guida in relazione alle qualità e condizioni fisiche e psichiche; alcool, droga e farmaci ; primo soccorso</span><div class="sub">141 پرسیار • 72 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="23"><span class="num">23</span><span class="info"><span class="name">Responsabilità civile, penale, amministrativa; assicurazione R.C.A.; altre forme assicurative legate al veicolo</span><div class="sub">145 پرسیار • 67 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="24"><span class="num">24</span><span class="info"><span class="name">Limitazione dei consumi; rispetto dell¿ambiente; inquinamento: atmosferico, acustico, da cattivo smaltimento dei rifiuti</span><div class="sub">103 پرسیار • 61 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button>
+<button class="chapter" data-topic="25"><span class="num">25</span><span class="info"><span class="name">Elementi costitutivi del veicolo importanti per la sicurezza; manutenzione ed uso; stabilità e tenuta di strada del veicolo;</span><div class="sub">281 پرسیار • 149 VERO</div><div class="bar"><i style="width:0%"></i></div></span></button></div>
+</div>
+
+<div class="study" id="study">
+  <button class="back" id="backBtn" data-i18n="back">→ بەشەکان</button>
+  <div class="qcard">
+    <div class="qmeta"><span id="qPos"></span><span class="qid" id="qId"></span></div>
+    <img class="qimg" id="qImg" alt="Segnale">
+    <div class="qit" id="qIt"></div>
+    <div class="qtr" id="qTr"></div>
+    <div class="tools">
+      <button id="speakBtn">🔊 Italiano</button>
+      <button id="toggleTr" data-i18n="hideTr">وەرگێڕان بشارەوە</button>
+      <button id="explainBtn" data-i18n="explain">💡 ڕوونکردنەوە</button>
+      <button id="reportBtn" data-i18n="report">⚠️ هەڵە ڕاپۆرت بکە</button>
+    </div>
+    <div class="answers">
+      <button id="btnVero">VERO ✓</button>
+      <button id="btnFalso">FALSO ✗</button>
+    </div>
+    <div class="explain" id="explain"></div>
+    <div class="feedback" id="feedback"></div>
+    <button class="next" id="nextBtn" data-i18n="next">پرسیاری داهاتوو ←</button>
+  </div>
+</div>
+</div>
+
+<nav class="bottom" aria-label="Navigation">
+  <a href="./index.html"><span class="ico">🏠</span><span data-i18n="navHome">سەرەکی</span></a>
+  <a href="./page2.html"><span class="ico">📺</span><span>TV</span></a>
+  <a href="./page3.html"><span class="ico">💬</span><span data-i18n="navChat">چات</span></a>
+  <a href="./page4.html" class="active"><span class="ico">📚</span><span data-i18n="navStudy">پرسیار</span></a>
+  <a href="./page5.html"><span class="ico">🏆</span><span data-i18n="navExam">تاقیکردنەوە</span></a>
+</nav>
+
+<script>
+"use strict";
+const TOPICS=[{"n": 1, "name": "Segnali di indicazione", "total": 598, "vero": 281}, {"n": 2, "name": "Segnali di obbligo", "total": 423, "vero": 197}, {"n": 3, "name": "Pannelli integrativi dei segnali", "total": 260, "vero": 123}, {"n": 4, "name": "Segnali complementari; segnali temporanei e di cantiere", "total": 178, "vero": 83}, {"n": 5, "name": "Esempi di precedenza (ordine di precedenza agli incroci)", "total": 414, "vero": 210}, {"n": 6, "name": "Segnalazioni semaforiche; segnalazioni degli agenti del traffico", "total": 251, "vero": 117}, {"n": 7, "name": "Segnaletica orizzontale; segni sugli ostacoli", "total": 257, "vero": 130}, {"n": 8, "name": "Segnali di pericolo", "total": 658, "vero": 321}, {"n": 9, "name": "Segnali di precedenza", "total": 242, "vero": 119}, {"n": 10, "name": "Segnali di divieto", "total": 497, "vero": 242}, {"n": 11, "name": "Definizioni stradali e di traffico; definizioni e classificazione dei veicoli; doveri del conducente nell'uso della strada -", "total": 516, "vero": 263}, {"n": 12, "name": "Norme sulla circol. dei veicoli; pos. dei veicoli sulla carreggiata; cambio di direz. di corsia (svolta); comp. in presenza di", "total": 374, "vero": 196}, {"n": 13, "name": "Ingombro della carreggiata; segnalazione di veicolo fermo; norme sulla circolazione in autostrada e strade extraurbane", "total": 318, "vero": 171}, {"n": 14, "name": "Uso delle luci; uso dei dispositivi acustici; spie e simboli", "total": 174, "vero": 90}, {"n": 15, "name": "Limiti di velocità; pericolo e intralcio alla circolazione; comportamenti ai passaggi a livello", "total": 251, "vero": 142}, {"n": 16, "name": "Distanza di sicurezza", "total": 134, "vero": 65}, {"n": 17, "name": "Norme sul sorpasso", "total": 155, "vero": 81}, {"n": 18, "name": "Fermata, sosta, arresto e partenza", "total": 183, "vero": 108}, {"n": 19, "name": "Dispositivi di equipaggiamento: funzione ed uso; cinture di sicurezza e sistemi di ritenuta per bambini; casco protettivo;", "total": 133, "vero": 68}, {"n": 20, "name": "Patenti di guida; documenti di circolazione del veicolo; obbligo verso funzionari ed agenti; sistema sanzionatorio; patente a", "total": 208, "vero": 103}, {"n": 21, "name": "Comportamenti per prevenire incidenti stradali; comportamento in caso di incidente stradale; peculiarità della guida di", "total": 126, "vero": 65}, {"n": 22, "name": "Guida in relazione alle qualità e condizioni fisiche e psichiche; alcool, droga e farmaci ; primo soccorso", "total": 141, "vero": 72}, {"n": 23, "name": "Responsabilità civile, penale, amministrativa; assicurazione R.C.A.; altre forme assicurative legate al veicolo", "total": 145, "vero": 67}, {"n": 24, "name": "Limitazione dei consumi; rispetto dell¿ambiente; inquinamento: atmosferico, acustico, da cattivo smaltimento dei rifiuti", "total": 103, "vero": 61}, {"n": 25, "name": "Elementi costitutivi del veicolo importanti per la sicurezza; manutenzione ed uso; stabilità e tenuta di strada del veicolo;", "total": 281, "vero": 149}];
+const SAMPLE=[{"qid": 18924, "it": "Il segnale raffigurato preannuncia una curva pericolosa a destra", "ans": true, "ckb": "ئەم هێمایە ئاگاداری کەروێکی مەترسیدار بەرەو ڕاست دەدات.", "kmr": "ئەم ئاماژە ئاگەهدارییا چەمیەکا مەترسیدار بەرەڤ راست ددەت.", "ar": "تشير هذه العلامة مسبقًا إلى منعطف خطير نحو اليمين.", "fa": "این تابلو از یک پیچ خطرناک به سمت راست خبر می‌دهد."}, {"qid": 18925, "it": "Il segnale raffigurato è posto, di norma, a 150 metri dal punto di inizio della curva", "ans": true, "ckb": "نیشانەی وێنەکە بە شێوەی ئاسایی لە دووری ١٥٠ مەتر لە خاڵی دەستپێکی کەوانەکە دادەنرێت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە وێنەی کەوانەی توند بۆ ڕاست.", "kmr": "نیشانەی وێنەکە بە شێوەی ئاسایی لە دووری ١٥٠ مەتر لە خاڵی دەستپێکی کەوانەکە دادەنرێت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب وێنەیا کەوانەکا توند بۆ راست.", "ar": "توضع الإشارة المصورة عادةً على مسافة 150 متراً من بداية المنعطف.\n\nالصورة: علامة تحذير مثلثة بإطار أحمر، عليها رمز منعطف حاد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده معمولاً در فاصله ۱۵۰ متری از ابتدای پیچ نصب می‌شود.\n\nتصویر: تابلوی هشدار مثلثی با حاشیه قرمز و نماد پیچ تند به راست."}, {"qid": 18926, "it": "Il segnale raffigurato può essere integrato con pannello con la scritta TORNANTE", "ans": true, "ckb": "نیشانەی وێنەکە دەتوانرێت بە تەختەیەک کە نووسینی TORNANTE ی لەسەرە زیادە بکرێت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە وێنەی کەوانەی توند بۆ ڕاست.", "kmr": "نیشانەی وێنەکە دەتوانرێت بە تەختەیەک کە نووسینی TORNANTE ی لەسەرە زیادە بکرێت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب وێنەیا کەوانەکا توند بۆ راست.", "ar": "يمكن استكمال الإشارة المصورة بلوحة تحمل كلمة TORNANTE.\n\nالصورة: علامة تحذير مثلثة بإطار أحمر، عليها رمز منعطف حاد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده می‌تواند با تابلوی مکمل دارای نوشته TORNANTE همراه شود.\n\nتصویر: تابلوی هشدار مثلثی با حاشیه قرمز و نماد پیچ تند به راست."}, {"qid": 18927, "it": "Il segnale raffigurato preannuncia un tratto di strada pericoloso per ridotta visibilità", "ans": true, "ckb": "ئەم هێمایە ئاگاداری بەشێکی مەترسیداری ڕێگا دەدات بەهۆی کەمی بیناییەوە.", "kmr": "ئەم ئاماژە ئاگەهدارییا بەشەکێ مەترسیدار یێ رێکێ ددەت ژبەر کێمبوونا دیتنێ.", "ar": "تشير هذه العلامة مسبقًا إلى مقطع خطر من الطريق بسبب ضعف الرؤية.", "fa": "این تابلو از بخش خطرناکی جاده به دلیل دید محدود خبر می‌دهد."}, {"qid": 18928, "it": "Il segnale raffigurato richiede di moderare la velocità", "ans": true, "ckb": "نیشانەی وێنەکە پێویستی بە کەمکردنەوەی خێرایی هەیە.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە پێویستی بە کەمکردنەوەی خێرایی هەیە.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تتطلب الإشارة المصورة تخفيف السرعة.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده کاهش سرعت را لازم می‌داند.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18929, "it": "Il segnale raffigurato preannuncia un tratto di strada pericoloso", "ans": true, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی مەترسیداری ڕێگا دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی مەترسیداری ڕێک دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من مقطع طريق خطر.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده از یک بخش خطرناک جاده هشدار می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18930, "it": "Il segnale raffigurato preannuncia una serie di curve pericolose di cui la prima a destra", "ans": false, "ckb": "نیشانەی وێنەکە پێشبینی زنجیرەیەک کەوانەی مەترسیدار دەکات کە یەکەمیان بۆ ڕاستە.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە پێشبینی زنجیرەیەک کەڤانی مەترسیدار دەکات کە یەکەمیان بۆ ڕاستە.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من سلسلة منعطفات خطرة، أولها إلى اليمين.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده از چند پیچ خطرناک پیاپی خبر می‌دهد که نخستین آن‌ها به راست است.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18931, "it": "Il segnale raffigurato preannuncia un obbligo di svolta a destra", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە پابەندیی سوڕانەوە بۆ ڕاست دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە پابەندیی سوڕانەوە بۆ ڕاست دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من وجوب الانعطاف يميناً.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده از الزام گردش به راست خبر می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18932, "it": "Il segnale raffigurato è un segnale di prescrizione", "ans": false, "ckb": "ئەم نیشانەیەی لە وێنەکەدا پیشان دراوە، نیشانەی ڕێسا و پابەندبوونە.", "kmr": "Ev nîşana ku di wêneyê de hatiye nîşandan, nîşana rêzik û pabendbûnê ye.", "ar": "الإشارة الموضحة في الصورة هي إشارة تنظيمية.", "fa": "علامت نشان‌داده‌شده در تصویر، علامت دستوری است."}, {"qid": 18933, "it": "Il segnale raffigurato preannuncia un tratto di strada in salita", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی سەرەوەڕۆی ڕێگا دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی سەرەوەڕۆی ڕێک دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من طريق صاعد.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده از بخش سربالایی جاده خبر می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18934, "it": "Il segnale raffigurato preannuncia un cambio di corsia", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە گۆڕینی ڕێڕەو دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە گۆڕینی ڕێکا دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من تغيير المسار.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده از تغییر خط عبور خبر می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18935, "it": "Il segnale raffigurato preannuncia una curva a sinistra", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە کەوانەیەک بۆ چەپ دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە کەڤانیەک بۆ چەپ دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من منعطف إلى اليسار.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده از پیچ به چپ خبر می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18936, "it": "Il segnale raffigurato, posto su una strada a doppio senso di circolazione, impone di portarsi sulla parte sinistra della carreggiata per affrontare meglio la curva", "ans": false, "ckb": "ئەگەر نیشانەی وێنەکە لە ڕێگایەکی دوو ئاراستەیی دابنرێت، شۆفێر ناچار دەکات بۆ باشتر تێپەڕبوون بە کەوانەکە، بچێتە بەشی چەپی ڕێگا.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "ئەگەر نیشانەی وێنەکە لە ڕێکیەکی دوو ئاراستەیی دابنرێت، شووفێر ناچار دەکات بۆ باشتر تێپەڕبوون بە کەڤانکە، بچێتە بەشی چەپی ڕێک.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "إذا وضعت الإشارة المصورة على طريق ذي اتجاهين، فإنها تلزم السائق بالتوجه إلى يسار الطريق لاجتياز المنعطف بصورة أفضل.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "اگر تابلو در جاده دوطرفه نصب شود، راننده را ملزم می‌کند برای عبور بهتر از پیچ به سمت چپ سواره‌رو برود.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18937, "it": "Il segnale raffigurato è posto, di norma, a 5 metri dall'inizio della curva", "ans": false, "ckb": "نیشانەی وێنەکە بە شێوەی ئاسایی لە دووری ٥ مەتر لە دەستپێکی کەوانەکە دادەنرێت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە بە شێوەی ئاسایی لە دووری ٥ مەتر لە دەستپێکی کەڤانکە دادەنرێت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "توضع الإشارة المصورة عادةً على بعد 5 أمتار من بداية المنعطف.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلوی نشان‌داده‌شده معمولاً در فاصله ۵ متری ابتدای پیچ نصب می‌شود.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18938, "it": "In presenza del segnale raffigurato, posto su strada a doppio senso di circolazione e con due sole corsie, si deve circolare il più possibile vicino al margine destro", "ans": true, "ckb": "لە بوونی نیشانەی وێنەکەدا، لە ڕێگایەکی دوو ئاراستەیی و دوو ڕێڕەویدا، دەبێت تا ئەوپەڕی توانایان لە نزیک لێواری ڕاستەوە بڕۆن.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "لە بوونی نیشانەی وێنەکەدا، لە ڕێکیەکی دوو ئاراستەیی و دوو ڕێکایدا، دڤێت تا ئەوپەڕی توانایان لە نزیک لێواری ڕاستەوە بڕۆن.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "عند وجود الإشارة المصورة على طريق ذي اتجاهين ومسارين فقط، يجب السير أقرب ما يمكن إلى الحافة اليمنى.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "با وجود تابلو در جاده دوطرفه با فقط دو خط عبور، باید تا حد امکان نزدیک لبه راست حرکت کرد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18939, "it": "Il segnale raffigurato preannuncia un tratto di strada in cui è necessario regolare la velocità in relazione alla visibilità e al raggio della curva", "ans": true, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگا دەدات کە تێیدا پێویستە خێرایی بە پێی بینین و نیوەتیرەی کەوانەکە ڕێکبخرێت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێک دەدات کە تێیدا پێدڤیە خێرایی بە پێی بینین و نیوەتیرەی کەڤانکە ڕێکبخرێت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من مقطع طريق يجب فيه ضبط السرعة وفقاً للرؤية ونصف قطر المنعطف.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلو از بخشی از جاده خبر می‌دهد که در آن باید سرعت را با توجه به دید و شعاع پیچ تنظیم کرد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18940, "it": "Il segnale raffigurato preannuncia un tratto di strada in cui è necessario percorrere la curva con più attenzione se la strada è bagnata", "ans": true, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگا دەدات کە ئەگەر ڕێگا تەڕ بێت، پێویستە بە ئاگاداریی زیاتر بە کەوانەکەدا بڕۆیت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێک دەدات کە ئەگەر ڕێک تەڕ بێت، پێدڤیە بە ئاگاداریی زیاتر بە کەڤانکەدا بڕۆیت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من مقطع طريق يجب فيه اجتياز المنعطف بحذر أكبر إذا كان الطريق مبتلاً.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلو از بخشی از جاده خبر می‌دهد که اگر سطح جاده خیس باشد، باید پیچ را با احتیاط بیشتری پیمود.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18941, "it": "Il segnale raffigurato preannuncia un tratto di strada in cui non è consentito il sorpasso se la carreggiata è a doppio senso di circolazione e con due sole corsie", "ans": true, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگا دەدات کە ئەگەر ڕێگا دوو ئاراستەیی و دوو ڕێڕەویی بێت، تێپەڕاندن قەدەغەیە.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێک دەدات کە ئەگەر ڕێک دوو ئاراستەیی و دوو ڕێکایی بێت، تێپەڕاندن قەدەغەیە.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من مقطع طريق يُمنع فيه التجاوز إذا كان الطريق باتجاهين ومسارين فقط.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلو از بخشی از جاده خبر می‌دهد که اگر جاده دوطرفه و دارای دو خط باشد، سبقت ممنوع است.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18942, "it": "In presenza del segnale raffigurato si deve viaggiare ad andatura particolarmente moderata se si circola con il ruotino (ruota di soccorso)", "ans": true, "ckb": "لە بوونی نیشانەی وێنەکەدا، ئەگەر بە تایەری بچووک (تایەری یەدەگ) بڕۆیت، دەبێت بە خێراییەکی زۆر مامناوەند بڕۆیت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "لە بوونی نیشانەی وێنەکەدا، ئەگەر بە تایەری بچووک (تایەری یەدەگ) بڕۆیت، دڤێت بە خێراییەکی زۆر مامناوەند بڕۆیت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "عند وجود الإشارة المصورة، يجب السير بسرعة منخفضة جداً عند استخدام العجلة الصغيرة الاحتياطية.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "با وجود تابلو، هنگام استفاده از چرخ زاپاس کوچک باید با سرعت بسیار کم حرکت کرد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18943, "it": "Il segnale raffigurato preannuncia un tratto di strada a due corsie e doppio senso di circolazione in cui è consentito sorpassare i motocicli, senza superare la striscia bianca continua", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگای دوو ڕێڕەویی و دوو ئاراستەیی دەدات کە تێیدا ڕێگە بە تێپەڕاندنی ماتۆرسکیلەت دەدرێت، بەبێ تێپەڕاندنی هێڵی سپیی بەردەوام.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێکی دوو ڕێکایی و دوو ئاراستەیی دەدات کە تێیدا ڕێگە بە تێپەڕاندنی ماتۆرسکیلەت دەدرێت، بەبێ تێپەڕاندنی هێڵی سپیی بەردەوام.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من طريق باتجاهين ومسارين يُسمح فيه بتجاوز الدراجات النارية دون عبور الخط الأبيض المتصل.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلو از جاده‌ای دوطرفه و دوخطه خبر می‌دهد که در آن سبقت از موتورسیکلت بدون عبور از خط سفید ممتد مجاز است.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18944, "it": "In presenza del segnale raffigurato si deve circolare il più possibile vicino alla striscia bianca che separa i sensi di marcia", "ans": false, "ckb": "لە بوونی نیشانەی وێنەکەدا، دەبێت تا ئەوپەڕی توانایان لە نزیک هێڵە سپییەکەی جیاکەرەوەی دوو ئاراستەی هاتووچۆ بڕۆن.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "لە بوونی نیشانەی وێنەکەدا، دڤێت تا ئەوپەڕی توانایان لە نزیک هێڵە سپییەکەی جیاکەرەوەی دوو ئاراستەی هاتووچوو بڕۆن.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "عند وجود الإشارة المصورة، يجب السير أقرب ما يمكن إلى الخط الأبيض الفاصل بين اتجاهي السير.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "با وجود تابلو، باید تا حد امکان نزدیک خط سفید جداکننده دو جهت حرکت کرد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18945, "it": "Il segnale raffigurato preannuncia un tratto di strada in cui è consentita la fermata, ma non la sosta", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگا دەدات کە وەستانی کاتی ڕێگەپێدراوە، بەڵام پارککردن قەدەغەیە.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێک دەدات کە وەستانی کاتی ڕێگەپێدراوە، بەڵام پارککردن قەدەغەیە.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من مقطع طريق يُسمح فيه بالتوقف المؤقت، لكن يُمنع الوقوف.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلو از بخشی از جاده خبر می‌دهد که توقف کوتاه مجاز اما پارک ممنوع است.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18946, "it": "Il segnale raffigurato preannuncia un tratto di strada in cui è consentito sorpassare i motocicli, anche invadendo la corsia opposta", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگا دەدات کە تێیدا ڕێگە بە تێپەڕاندنی ماتۆرسکیلەت دەدرێت، تەنانەت بە چوونە ناو ڕێڕەوی بەرامبەریش.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێک دەدات کە تێیدا ڕێگە بە تێپەڕاندنی ماتۆرسکیلەت دەدرێت، تەنانەت بە چوونە ناو ڕێکای بەرامبەریش.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من مقطع طريق يُسمح فيه بتجاوز الدراجات النارية حتى مع دخول المسار المقابل.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلو از بخشی از جاده خبر می‌دهد که سبقت از موتورسیکلت حتی با ورود به خط مقابل مجاز است.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18947, "it": "Il segnale raffigurato preannuncia un tratto di strada in cui è consentito effettuare l'inversione di marcia", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگا دەدات کە تێیدا گەڕانەوەی ئاراستەی هاتووچۆ ڕێگەپێدراوە.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێک دەدات کە تێیدا گەڕانەوەی ئاراستەی هاتووچوو ڕێگەپێدراوە.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من مقطع طريق يُسمح فيه بالاستدارة والعودة عكس اتجاه السير.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلو از بخشی از جاده خبر می‌دهد که دور زدن و بازگشت در جهت مخالف مجاز است.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18948, "it": "Il segnale raffigurato preannuncia un tratto di strada in cui è consentito effettuare manovre di retromarcia", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگا دەدات کە تێیدا پاشەکشەکردن ڕێگەپێدراوە.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێک دەدات کە تێیدا پاشەکشەکردن ڕێگەپێدراوە.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من مقطع طريق يُسمح فيه بالرجوع إلى الخلف.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلو از بخشی از جاده خبر می‌دهد که حرکت با دنده عقب مجاز است.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18949, "it": "Il segnale raffigurato preannuncia un tratto di strada in cui è consentito sorpassare i motocicli, anche superando di poco la striscia bianca continua", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگا دەدات کە تێیدا ڕێگە بە تێپەڕاندنی ماتۆرسکیلەت دەدرێت، تەنانەت بە تێپەڕاندنی کەمێک لە هێڵی سپیی بەردەوامیش.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ ڕاست.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێک دەدات کە تێیدا ڕێگە بە تێپەڕاندنی ماتۆرسکیلەت دەدرێت، تەنانەت بە تێپەڕاندنی کەمێک لە هێڵی سپیی بەردەوامیش.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ راست.", "ar": "تحذر الإشارة المصورة من مقطع طريق يُسمح فيه بتجاوز الدراجات النارية حتى بتجاوز الخط الأبيض المتصل قليلاً.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليمين.", "fa": "تابلو از بخشی از جاده خبر می‌دهد که سبقت از موتورسیکلت حتی با عبور اندک از خط سفید ممتد مجاز است.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به راست."}, {"qid": 18950, "it": "La figura rappresenta un segnale di pericolo", "ans": true, "ckb": "وێنەکە نیشانەیەکی مەترسی پیشان دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "وێنەکە نیشانەیەکی مەترسی پیشان دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "يمثل الشكل إشارة تحذير.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تصویر یک تابلوی هشدار را نشان می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18951, "it": "Il segnale raffigurato preannuncia una curva pericolosa a sinistra", "ans": true, "ckb": "نیشانەی وێنەکە ئاگاداری لە کەوانەیەکی مەترسیدار بۆ چەپ دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "نیشانەی وێنەکە ئاگاداری لە کەڤانیەکی مەترسیدار بۆ چەپ دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "تحذر الإشارة المصورة من منعطف خطر إلى اليسار.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تابلوی نشان‌داده‌شده از پیچ خطرناک به چپ خبر می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18952, "it": "Il segnale raffigurato preannuncia un tratto di strada non rettilineo, che limita la visibilità", "ans": true, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ناڕاستەی ڕێگا دەدات کە بینین سنووردار دەکات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ناڕاستەی ڕێک دەدات کە بینین سنووردار دەکات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "تحذر الإشارة المصورة من طريق غير مستقيم يحد من الرؤية.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تابلوی نشان‌داده‌شده از بخش غیرمستقیم جاده که دید را محدود می‌کند خبر می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18953, "it": "Il segnale raffigurato preannuncia un tratto di strada che curva a sinistra con limitata visibilità", "ans": true, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێگا دەدات کە بۆ چەپ کەوانە دەبێت و بینینی تێیدا سنووردارە.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەشێکی ڕێک دەدات کە بۆ چەپ کەڤان دڤێت و بینینی تێیدا سنووردارە.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "تحذر الإشارة المصورة من مقطع طريق ينعطف يساراً مع محدودية الرؤية.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تابلو از بخشی از جاده خبر می‌دهد که به چپ می‌پیچد و دید در آن محدود است.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18954, "it": "Il segnale raffigurato preannuncia, di norma a 150 metri, una curva pericolosa", "ans": true, "ckb": "نیشانەی وێنەکە بە شێوەی ئاسایی لە دووری ١٥٠ مەترەوە ئاگاداری لە کەوانەیەکی مەترسیدار دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "نیشانەی وێنەکە بە شێوەی ئاسایی لە دووری ١٥٠ مەترەوە ئاگاداری لە کەڤانیەکی مەترسیدار دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "تحذر الإشارة المصورة عادةً، على مسافة 150 متراً، من منعطف خطر.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تابلو معمولاً از فاصله ۱۵۰ متری از یک پیچ خطرناک هشدار می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18955, "it": "Il segnale raffigurato preannuncia un tratto di strada pericoloso per ridotta visibilità", "ans": true, "ckb": "ئەم هێمایە ئاگاداری بەشێکی مەترسیداری ڕێگا دەدات بەهۆی کەمی بیناییەوە.", "kmr": "ئەم ئاماژە ئاگەهدارییا بەشەکێ مەترسیدار یێ رێکێ ددەت ژبەر کێمبوونا دیتنێ.", "ar": "تشير هذه العلامة مسبقًا إلى مقطع خطر من الطريق بسبب ضعف الرؤية.", "fa": "این تابلو از بخش خطرناکی جاده به دلیل دید محدود خبر می‌دهد."}, {"qid": 18956, "it": "Il segnale raffigurato richiede di moderare la velocità per potersi arrestare in caso di un ostacolo improvviso", "ans": true, "ckb": "نیشانەی وێنەکە داوا دەکات خێرایی کەم بکرێتەوە بۆ ئەوەی لە کاتی دەرکەوتنی لەناکاوی بەربەستێکدا بتوانرێت بوەسترێت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "نیشانەی وێنەکە داوا دەکات خێرایی کەم بکرێتەوە بۆ ئەوەی لە کاتی دەرکەوتنی لەناکاوی بەربەستێکدا بتوانرێت بوەسترێت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "تطلب الإشارة تخفيف السرعة للتمكن من التوقف عند ظهور عائق مفاجئ.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تابلو می‌خواهد سرعت کم شود تا در صورت ظاهر شدن ناگهانی مانع بتوان توقف کرد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18957, "it": "La figura rappresenta un segnale di obbligo", "ans": false, "ckb": "وێنەکە نیشانەی پابەندی پیشان دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "وێنەکە نیشانەی پابەندی پیشان دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "يمثل الشكل إشارة إلزام.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تصویر یک تابلوی الزام را نشان می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18958, "it": "Il segnale raffigurato preannuncia un ostacolo da aggirare a sinistra", "ans": false, "ckb": "نیشانەی وێنەکە ئاگاداری لە بەربەستێک دەدات کە دەبێت لە لای چەپەوە دەور بدرێت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "نیشانەی وێنەکە ئاگاداری لە بەربەستێک دەدات کە دڤێت لە لای چەپەوە دەور بدرێت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "تحذر الإشارة المصورة من عائق يجب تجاوزه من اليسار.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تابلو از مانعی خبر می‌دهد که باید از سمت چپ دور زده شود.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18959, "it": "La figura rappresenta un divieto di svolta a sinistra", "ans": false, "ckb": "وێنەکە قەدەغەی سوڕانەوە بۆ چەپ پیشان دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "وێنەکە قەدەغەی سوڕانەوە بۆ چەپ پیشان دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "يمثل الشكل منع الانعطاف يساراً.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تصویر ممنوعیت گردش به چپ را نشان می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18960, "it": "Il segnale raffigurato impone l'obbligo di mantenere la sinistra", "ans": false, "ckb": "نیشانەی وێنەکە پابەندیی مانەوە لە لای چەپەوە دەسەپێنێت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "نیشانەی وێنەکە پابەندیی مانەوە لە لای چەپەوە دەسەپێنێت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "تفرض الإشارة المصورة الالتزام بالسير إلى اليسار.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تابلو الزام حرکت در سمت چپ را تعیین می‌کند.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18961, "it": "Il segnale raffigurato impone di circolare il più vicino possibile al centro della strada", "ans": false, "ckb": "نیشانەی وێنەکە پابەندیی ڕۆیشتن لە نزیک ناوەندی ڕێگا دەسەپێنێت.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "نیشانەی وێنەکە پابەندیی ڕۆیشتن لە نزیک ناوەندی ڕێک دەسەپێنێت.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "تفرض الإشارة المصورة السير أقرب ما يمكن إلى وسط الطريق.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تابلو الزام حرکت تا حد امکان نزدیک مرکز جاده را تعیین می‌کند.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18962, "it": "Il segnale raffigurato indica una circolazione rotatoria", "ans": false, "ckb": "نیشانەی وێنەکە هاتووچۆی بازنەیی نیشان دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "نیشانەی وێنەکە هاتووچووی بازنەیی نیشان دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "تشير الإشارة المصورة إلى حركة مرور دائرية.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تابلو حرکت در میدان را نشان می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}, {"qid": 18963, "it": "La figura rappresenta un segnale di prescrizione", "ans": false, "ckb": "وێنەکە نیشانەی پابەندی پیشان دەدات.\n\nوێنە: نیشانەی مەترسیی سێگۆشەی سوور، بە هێمای کەوانەیەکی تاک بۆ چەپ.", "kmr": "وێنەکە نیشانەی پابەندی پیشان دەدات.\n\nوێنە: نیشانا مەترسی یا سێگۆشەیا سور، ب هێمایا کەڤانەکا تاک بۆ چەپ.", "ar": "يمثل الشكل إشارة إلزام.\n\nالصورة: علامة تحذير مثلثة حمراء تتضمن رمز منعطف واحد إلى اليسار.", "fa": "تصویر یک تابلوی دستوری را نشان می‌دهد.\n\nتصویر: تابلوی هشدار مثلثی قرمز با نماد یک پیچ به چپ."}];
+const TEXT={
+ckb:{explain:"💡 ڕوونکردنەوە",title:"📚 پرسیارەکان",desc:"7,020 پرسیاری فەرمیی ئێستا، بە 25 بەشی وەزارەت. هەر ڕۆژ بەشێک بخوێنە.",modeTrue:"✅ تەنها ڕاستەکان",modeAll:"📖 هەموو پرسیارەکان",modeErrors:"❌ هەڵەکانم",ad:"ڕیکلام",adTitle:"ڕیکلامەکەت لێرە",adDesc:"لە نێوان بەشەکانی خوێندندا",adCta:"ڕیکلام بکە",questions:"پرسیار",vero:"ڕاست",done:"تەواوکراو",back:"→ بەشەکان",hideTr:"وەرگێڕان بشارەوە",showTr:"وەرگێڕان پیشان بدە",report:"⚠️ هەڵە ڕاپۆرت بکە",next:"پرسیاری داهاتوو ←",correct:"✅ ڕاستە! ئافەرین",wrong:"❌ هەڵەیە. وەڵامە ڕاستەکە:",loading:"دادەبەزێت...",navHome:"سەرەکی",navChat:"چات",navStudy:"پرسیار",navExam:"تاقیکردنەوە"},
+kmr:{explain:"💡 ڕوونکرن",title:"📚 پرسیار",desc:"7,020 پرسیارێن فەرمی یێن نوکە، ب 25 بەشێن وەزارەتێ. هەر ڕۆژ بەشەکێ بخوینە.",modeTrue:"✅ بتنێ ڕاست",modeAll:"📖 هەمی پرسیار",modeErrors:"❌ هەڵەیێن من",ad:"ڕیکلام",adTitle:"ڕیکلاما تە ل ڤێرێ",adDesc:"ل ناڤبەرا بەشێن خواندنێ",adCta:"ڕیکلام بکە",questions:"پرسیار",vero:"ڕاست",done:"تمامکری",back:"→ بەش",hideTr:"وەرگێڕانێ ڤەشێرە",showTr:"وەرگێڕانێ نیشان بدە",report:"⚠️ هەڵەیێ ڕاپۆرت بکە",next:"پرسیارا بهێت ←",correct:"✅ ڕاستە! ئافەرین",wrong:"❌ هەڵەیە. بەرسڤا ڕاست:",loading:"دهێتە دابەزاندن...",navHome:"سەرەکی",navChat:"چات",navStudy:"پرسیار",navExam:"تاقیکرن"},
+ar:{explain:"💡 شرح",title:"📚 الأسئلة",desc:"7,020 سؤالًا رسميًا حاليًا، في 25 قسمًا وزاريًا. ادرس قسمًا كل يوم.",modeTrue:"✅ الصحيحة فقط",modeAll:"📖 كل الأسئلة",modeErrors:"❌ أخطائي",ad:"إعلان",adTitle:"إعلانك هنا",adDesc:"بين أقسام الدراسة",adCta:"أعلن الآن",questions:"سؤال",vero:"صحيح",done:"منجز",back:"→ الأقسام",hideTr:"إخفاء الترجمة",showTr:"إظهار الترجمة",report:"⚠️ الإبلاغ عن خطأ",next:"السؤال التالي ←",correct:"✅ صحيح! أحسنت",wrong:"❌ خطأ. الجواب الصحيح:",loading:"جارٍ التحميل...",navHome:"الرئيسية",navChat:"الدردشة",navStudy:"الأسئلة",navExam:"الاختبار"},
+fa:{explain:"💡 توضیح",title:"📚 پرسش‌ها",desc:"7,020 پرسش رسمی فعلی، در 25 بخش وزارت. هر روز یک بخش بخوان.",modeTrue:"✅ فقط درست‌ها",modeAll:"📖 همه پرسش‌ها",modeErrors:"❌ اشتباه‌هایم",ad:"تبلیغ",adTitle:"تبلیغ شما اینجا",adDesc:"بین بخش‌های مطالعه",adCta:"تبلیغ کنید",questions:"پرسش",vero:"درست",done:"انجام‌شده",back:"→ بخش‌ها",hideTr:"پنهان کردن ترجمه",showTr:"نشان دادن ترجمه",report:"⚠️ گزارش خطا",next:"پرسش بعدی ←",correct:"✅ درست است! آفرین",wrong:"❌ اشتباه است. پاسخ درست:",loading:"در حال بارگیری...",navHome:"اصلی",navChat:"گفت‌وگو",navStudy:"پرسش‌ها",navExam:"آزمون"},
+it:{explain:"💡 Spiegazione",title:"📚 Domande",desc:"7.020 domande ufficiali attuali, nei 25 capitoli ministeriali. Studia un capitolo al giorno.",modeTrue:"✅ Solo vere",modeAll:"📖 Tutte",modeErrors:"❌ I miei errori",ad:"Pubblicità",adTitle:"La tua pubblicità qui",adDesc:"Tra i capitoli di studio",adCta:"Pubblicizza",questions:"domande",vero:"vere",done:"fatte",back:"← Capitoli",hideTr:"Nascondi traduzione",showTr:"Mostra traduzione",report:"⚠️ Segnala errore",next:"Prossima domanda →",correct:"✅ Corretto! Bravo",wrong:"❌ Sbagliato. Risposta corretta:",loading:"Caricamento...",navHome:"Home",navChat:"Chat",navStudy:"Domande",navExam:"Esame"},
+en:{explain:"💡 Explain",title:"📚 Questions",desc:"7,020 current official questions, in the 25 ministry chapters. Study one chapter a day.",modeTrue:"✅ True only",modeAll:"📖 All questions",modeErrors:"❌ My errors",ad:"Ad",adTitle:"Your ad here",adDesc:"Between study chapters",adCta:"Advertise",questions:"questions",vero:"true",done:"done",back:"← Chapters",hideTr:"Hide translation",showTr:"Show translation",report:"⚠️ Report error",next:"Next question →",correct:"✅ Correct! Well done",wrong:"❌ Wrong. Correct answer:",loading:"Loading...",navHome:"Home",navChat:"Chat",navStudy:"Questions",navExam:"Exam"},
+tr:{explain:"💡 Açıkla",title:"📚 Sorular",desc:"7.020 güncel resmi soru, 25 bakanlık bölümünde. Her gün bir bölüm çalış.",modeTrue:"✅ Sadece doğrular",modeAll:"📖 Tüm sorular",modeErrors:"❌ Hatalarım",ad:"Reklam",adTitle:"Reklamın burada",adDesc:"Çalışma bölümleri arasında",adCta:"Reklam ver",questions:"soru",vero:"doğru",done:"tamamlanan",back:"← Bölümler",hideTr:"Çeviriyi gizle",showTr:"Çeviriyi göster",report:"⚠️ Hata bildir",next:"Sonraki soru →",correct:"✅ Doğru! Aferin",wrong:"❌ Yanlış. Doğru cevap:",loading:"Yükleniyor...",navHome:"Ana sayfa",navChat:"Sohbet",navStudy:"Sorular",navExam:"Sınav"},
+de:{explain:"💡 Erklärung",title:"📚 Fragen",desc:"7.020 aktuelle offizielle Fragen, in den 25 Kapiteln des Ministeriums. Lerne jeden Tag ein Kapitel.",modeTrue:"✅ Nur wahre",modeAll:"📖 Alle Fragen",modeErrors:"❌ Meine Fehler",ad:"Werbung",adTitle:"Deine Werbung hier",adDesc:"Zwischen den Lernkapiteln",adCta:"Werben",questions:"Fragen",vero:"wahr",done:"erledigt",back:"← Kapitel",hideTr:"Übersetzung ausblenden",showTr:"Übersetzung zeigen",report:"⚠️ Fehler melden",next:"Nächste Frage →",correct:"✅ Richtig! Gut gemacht",wrong:"❌ Falsch. Richtige Antwort:",loading:"Laden...",navHome:"Start",navChat:"Chat",navStudy:"Fragen",navExam:"Prüfung"}
+};
+let lang=localStorage.getItem("kp_lang")||"ckb"; if(!TEXT[lang])lang="ckb";
+const $=id=>document.getElementById(id);
+const t=k=>TEXT[lang][k]||TEXT.ckb[k]||k;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let mode="true",queue=[],pos=0,showTr=true;
+let progress=JSON.parse(localStorage.getItem("kp_progress")||"{}");
+let errors=new Set(JSON.parse(localStorage.getItem("kp_errors")||"[]"));
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(["it","en","tr","de"].includes(lang))?"ltr":"rtl";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);if(v)el.textContent=v;});
+  document.querySelectorAll("[data-lang]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.lang===lang);
+    b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("kp_lang",lang);applyLang();renderChapters();if(queue.length)showQ();};
+  });
+}
+function renderChapters(){
+  $("chapters").innerHTML=TOPICS.map(tp=>{
+    const done=progress[tp.n]||0,pct=Math.min(100,Math.round(done/tp.total*100));
+    return `<button class="chapter" data-topic="${tp.n}"><span class="num">${tp.n}</span>
+    <span class="info"><span class="name">${esc(tp.name)}</span>
+    <div class="sub">${tp.total} ${esc(t("questions"))} • ${tp.vero} VERO • ${done} ${esc(t("done"))}</div>
+    <div class="bar"><i style="width:${pct}%"></i></div></span></button>`;
+  }).join("");
+  document.querySelectorAll("[data-topic]").forEach(b=>b.onclick=()=>openTopic(+b.dataset.topic));
+}
+async function openTopic(n){
+  let data=null;
+  try{const r=await fetch(`./data/topic-${n}.json`);if(r.ok)data=await r.json();}catch(e){}
+  if(!data)data=SAMPLE;
+  queue=data.filter(q=>mode==="all"||(mode==="true"&&q.ans)||(mode==="errors"&&errors.has(q.qid)));
+  if(!queue.length)queue=data.slice(0,20);
+  pos=0;
+  $("home").style.display="none";$("study").classList.add("show");
+  window.scrollTo({top:0});showQ();
+}
+function showQ(){
+  const q=queue[pos]; if(!q)return;
+  $("qPos").textContent=`${pos+1} / ${queue.length}`;
+  $("qId").textContent="QID "+q.qid;
+  $("qIt").textContent=q.it;
+  const qi=$("qImg"); if(q.img){qi.src="./"+q.img;qi.style.display="block";}else qi.style.display="none";
+  const tr=["ckb","kmr","ar","fa"].includes(lang)?q[lang]:"";
+  $("qTr").textContent=tr||"";
+  $("qTr").style.display=(showTr&&tr)?"block":"none";
+  $("toggleTr").textContent=showTr?t("hideTr"):t("showTr");
+  $("feedback").className="feedback";$("feedback").textContent="";$("explain").className="explain";
+  $("nextBtn").style.display="none";
+  $("btnVero").disabled=false;$("btnFalso").disabled=false;
+}
+function answer(v){
+  const q=queue[pos],ok=v===q.ans;
+  $("btnVero").disabled=true;$("btnFalso").disabled=true;
+  const fb=$("feedback");
+  fb.className="feedback "+(ok?"ok":"bad");
+  fb.textContent=ok?t("correct"):t("wrong")+" "+(q.ans?"VERO":"FALSO");
+  if(ok)errors.delete(q.qid);else errors.add(q.qid);
+  localStorage.setItem("kp_errors",JSON.stringify([...errors]));
+  $("nextBtn").style.display="block";
+}
+$("btnVero").onclick=()=>answer(true);
+$("btnFalso").onclick=()=>answer(false);
+$("nextBtn").onclick=()=>{pos=(pos+1)%queue.length;showQ();};
+$("backBtn").onclick=()=>{$("study").classList.remove("show");$("home").style.display="block";renderChapters();};
+$("toggleTr").onclick=()=>{showTr=!showTr;showQ();};
+$("speakBtn").onclick=()=>{
+  const q=queue[pos];if(!q||!window.speechSynthesis)return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(q.it);u.lang="it-IT";u.rate=.92;
+  speechSynthesis.speak(u);
+};
+
+const GLOSSARY={segnale:"هێما",strada:"ڕێگا",veicolo:"ئۆتۆمبێل",conducente:"شۆفێر",velocità:"خێرایی",
+precedenza:"مافی پێشینە",incrocio:"چوارڕێیان",sosta:"وەستان/پارککردن",fermata:"وەستانی کورت",
+sorpasso:"تێپەڕاندن",autostrada:"ڕێگای خێرا",pedoni:"پیادەکان",ciclisti:"پاسکیل‌سواران",
+pericolo:"مەترسی",divieto:"قەدەغە",obbligo:"ئەرک/پێویستی",limite:"سنوور",distanza:"دووری",
+sicurezza:"سەلامەتی",luci:"گڵۆپەکان",cintura:"پشتێنی سەلامەتی",patente:"مۆڵەتی شۆفێری",
+incidente:"ڕووداو",alcool:"کحول",notte:"شەو",pioggia:"باران",nebbia:"تەم",curva:"پێچ",
+ponte:"پرد",galleria:"تونێل",passaggio:"تێپەڕگە",ferroviario:"هێڵی ئاسن",semaforo:"گڵۆپی هاتوچۆ",
+corsia:"هێڵی ڕێگا",carreggiata:"بەشی ڕێگای ئۆتۆمبێل",marciapiede:"شۆستە",rotatoria:"بازنه‌ی هاتوچۆ"};
+const TRICKY={non:"نا / نە — ئاگادار بە، واتاکە پێچەوانە دەکاتەوە",sempre:"هەمیشە",mai:"هەرگیز",
+solo:"تەنها",tutti:"هەموو",soltanto:"تەنها",vietato:"قەدەغەیە",obbligatorio:"پێویستە/ئەرکە",
+massimo:"زۆرترین",minimo:"کەمترین",almeno:"لانیکەم",oltre:"زیاتر لە"};
+$("explainBtn").onclick=()=>{
+  const q=queue[pos];if(!q)return;
+  const box=$("explain");
+  if(box.classList.contains("show")){box.classList.remove("show");return;}
+  const low=" "+q.it.toLowerCase()+" ";
+  const words=Object.keys(GLOSSARY).filter(w=>low.includes(w))
+    .map(w=>`<span class="word"><b dir="ltr">${w}</b> = ${GLOSSARY[w]}</span>`).join("");
+  const tricky=Object.keys(TRICKY).filter(w=>new RegExp("\\b"+w+"\\b").test(q.it.toLowerCase()))
+    .map(w=>`<span class="word">⚠️ <b dir="ltr">${w}</b> = ${TRICKY[w]}</span>`).join("");
+  const tr=["ckb","kmr","ar","fa"].includes(lang)?q[lang]:"";
+  box.innerHTML=`<b>💡</b> ${esc(tr||q.it)}<br>${words}${tricky}
+    <br><b>${q.ans?"VERO ✓":"FALSO ✗"}</b>`;
+  box.classList.add("show");
+};
+$("reportBtn").onclick=()=>{
+  const q=queue[pos];if(q)location.href=`./page3.html?report=${q.qid}`;
+};
+$("modes").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode;
+  $("modes").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
+});
+applyLang();renderChapters();
+</script>
+</body>
+</html>
