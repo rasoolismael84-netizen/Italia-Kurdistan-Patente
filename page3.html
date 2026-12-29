@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>چات — KURDISTAN PATENTE DI GUIDA</title>
+<meta name="description" content="چاتی گەورەی کۆمەڵگەی کوردستان پاتەنتە — دەق، دەنگ و وێنە.">
+<meta name="theme-color" content="#06231a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2306231a'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle'%3E%F0%9F%92%AC%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#04150f;--bg2:#06231a;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);
+--text:#f4f7f2;--muted:#a9bcae;--gold:#e8c85a;--radius:22px;--nav-h:78px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);
+background:radial-gradient(900px 480px at 85% -80px,rgba(232,200,90,.16),transparent 60%),
+linear-gradient(180deg,var(--bg2),var(--bg) 340px);min-height:100vh;
+padding-bottom:calc(var(--nav-h) + 92px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:18px 16px 8px}
+a{color:inherit;text-decoration:none}
+header{display:flex;flex-direction:column;gap:13px}
+.brand{display:flex;align-items:center;gap:11px}
+.mark{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:25px;flex:none;
+background:linear-gradient(145deg,#0d3a2a,#07271c);border:1px solid rgba(232,200,90,.45)}
+.logo{direction:ltr}
+.logo .flag{width:64px;height:auto;display:block;margin-bottom:6px;border-radius:5px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.logo svg.title{width:min(400px,70vw);height:auto;display:block}
+.logo svg.title text{fill:#fff;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-weight:900;font-size:44px}
+.brand small{color:var(--gold);letter-spacing:.14em;font-size:10px;font-weight:700}
+.langs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.langs button{border:1px solid rgba(232,200,90,.45);background:rgba(255,255,255,.08);color:var(--text);
+border-radius:13px;padding:11px 4px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.langs button.active{background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;border-color:transparent}
+.hero{margin-top:18px;display:flex;align-items:center;gap:12px}
+.hero h2{font-size:26px;margin:0}
+.online{margin-inline-start:auto;color:#8fe6ae;font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px}
+.online i{width:9px;height:9px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 4px rgba(47,191,113,.18)}
+.rules{margin-top:13px;border:1px solid rgba(232,200,90,.35);border-radius:18px;padding:13px 15px;
+background:linear-gradient(135deg,rgba(232,200,90,.13),rgba(255,255,255,.04));font-size:13.5px;line-height:1.9;color:#f2e8c8}
+.pinned{margin-top:11px;position:relative;border:1px solid rgba(232,200,90,.5);border-radius:18px;
+padding:30px 15px 14px;background:linear-gradient(135deg,rgba(232,200,90,.18),rgba(47,191,113,.08))}
+.pinned .tag{position:absolute;top:9px;inset-inline-start:12px;font-size:10.5px;font-weight:900;color:#173323;
+background:linear-gradient(145deg,#f6dc83,#d7b43e);padding:3px 9px;border-radius:999px}
+.pinned p{margin:0;line-height:1.9;font-size:14px}
+.tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.tags button{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;
+padding:9px 14px;font:inherit;font-size:13.5px;font-weight:800;cursor:pointer}
+.tags button.active{background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;border-color:transparent}
+#messages{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.msg{display:flex;gap:10px;max-width:88%}
+.msg.mine{align-self:flex-end;flex-direction:row-reverse}
+.avatar{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;font-weight:900;
+background:linear-gradient(145deg,#14532d,#0a2e1f);border:1px solid rgba(232,200,90,.5);color:var(--gold)}
+.bubble{border:1px solid var(--line);background:var(--card);border-radius:18px;padding:11px 14px;line-height:1.85}
+.msg.mine .bubble{background:linear-gradient(145deg,rgba(232,200,90,.24),rgba(47,191,113,.14));
+border-color:rgba(232,200,90,.45)}
+.bubble .who{font-size:12.5px;font-weight:900;color:var(--gold);margin-bottom:3px}
+.bubble .when{font-size:11px;color:var(--muted);margin-top:5px}
+.bubble img{max-width:100%;border-radius:13px;display:block;margin-top:6px}
+.bubble audio{width:230px;max-width:100%;margin-top:6px}
+.status{color:var(--muted);text-align:center;padding:24px 10px;line-height:1.9}
+.composer{position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom));z-index:65;
+padding:10px 12px;background:rgba(3,20,14,.95);border-top:1px solid var(--line);backdrop-filter:blur(16px)}
+.composer .row{max-width:560px;margin:0 auto;display:flex;gap:8px;align-items:flex-end}
+.composer textarea{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);
+border-radius:17px;padding:13px 14px;font:inherit;font-size:15.5px;resize:none;max-height:110px;outline:none}
+.composer textarea:focus{border-color:rgba(232,200,90,.6)}
+.icon-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+color:var(--text);font-size:20px;cursor:pointer;flex:none}
+.icon-btn.rec{background:#c0392b;color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.send{width:48px;height:48px;border-radius:50%;border:0;flex:none;cursor:pointer;font-size:20px;
+background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;font-weight:900}
+.namebar{max-width:560px;margin:0 auto 8px;display:flex;gap:8px}
+.namebar input{flex:1;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);
+border-radius:13px;padding:10px 13px;font:inherit;font-size:14px;outline:none}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,1fr);
+gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));
+background:rgba(3,20,14,.94);border-top:1px solid rgba(232,200,90,.35);backdrop-filter:blur(16px)}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:16px;
+color:#ffeeb0;font-size:11.5px;font-weight:800}
+nav.bottom a .ico{font-size:21px;line-height:1.15}
+nav.bottom a.active{background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323}
+@media (min-width:600px){nav.bottom,.composer{left:50%;right:auto;width:min(100%,560px);transform:translateX(-50%)}
+nav.bottom{border-radius:24px 24px 0 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="mark">💬</div>
+    <div class="logo">
+      <svg class="flag" viewBox="0 0 90 60" role="img" aria-label="ئاڵای کوردستان">
+      <rect width="90" height="20" fill="#ed2024"/><rect y="20" width="90" height="20" fill="#ffffff"/>
+      <rect y="40" width="90" height="20" fill="#278e43"/>
+      <g fill="#febd11"><circle cx="45" cy="30" r="7"/><g id="rays3"><path d="M45 15l2.2 7h-4.4z"/></g>
+      <use href="#rays3" transform="rotate(30 45 30)"/><use href="#rays3" transform="rotate(60 45 30)"/>
+      <use href="#rays3" transform="rotate(90 45 30)"/><use href="#rays3" transform="rotate(120 45 30)"/>
+      <use href="#rays3" transform="rotate(150 45 30)"/><use href="#rays3" transform="rotate(180 45 30)"/>
+      <use href="#rays3" transform="rotate(210 45 30)"/><use href="#rays3" transform="rotate(240 45 30)"/>
+      <use href="#rays3" transform="rotate(270 45 30)"/><use href="#rays3" transform="rotate(300 45 30)"/>
+      <use href="#rays3" transform="rotate(330 45 30)"/></g></svg>
+      <svg class="title" viewBox="0 0 560 118" role="img" aria-label="KURDISTAN PATENTE DI GUIDA">
+      <text x="0" y="46" textLength="560" lengthAdjust="spacingAndGlyphs">KURDISTAN</text>
+      <text x="0" y="104" textLength="560" lengthAdjust="spacingAndGlyphs">PATENTE DI GUIDA</text></svg>
+      <small>ITALIA • KURDISTAN</small>
+    </div>
+  </div>
+  <div class="langs" id="langs">
+    <button data-lang="ckb" class="active">سۆرانی</button><button data-lang="kmr">بادینی</button>
+    <button data-lang="ar">عربي</button><button data-lang="fa">فارسی</button>
+    <button data-lang="it">Italiano</button><button data-lang="en">English</button>
+    <button data-lang="tr">Türkçe</button><button data-lang="de">Deutsch</button>
+  </div>
+</header>
+
+<section class="hero"><h2 data-i18n="title">💬 چاتی گەورە</h2>
+  <span class="online"><i></i><span data-i18n="public">گشتی</span></span></section>
+
+<div class="rules" data-i18n="rules">📌 ئەمە چاتێکی گشتییە و هەموو کەس نامەکانت دەبینێت. ژمارەی تەلەفۆن و زانیاریی تایبەت مەنێرە. ڕێز لە یەکتر بگرن.</div>
+
+<aside class="pinned" data-ad-slot="chat-pinned" aria-label="ڕیکلام">
+  <span class="tag" data-i18n="ad">ڕیکلامی پینکراو</span>
+  <p data-i18n="adText">ڕیکلامەکەت لێرە لە سەرەوەی چاتەکە دەردەکەوێت — 10€/مانگ. بۆ داواکردن لە پەڕەی سەرەکییەوە پەیوەندی بکە.</p>
+</aside>
+
+<div class="tags" id="tags">
+  <button data-tag="general" class="active" data-i18n="tagGeneral">گشتی</button>
+  <button data-tag="jobs" data-i18n="tagJobs">💼 کار</button>
+  <button data-tag="housing" data-i18n="tagHousing">🏠 خانوو</button>
+  <button data-tag="help" data-i18n="tagHelp">🤝 یارمەتی</button>
+  <button data-tag="patente" data-i18n="tagPatente">🚗 پرسیاری پاتەنتە</button>
+</div>
+
+<div id="messages"><div class="status" data-i18n="loading">نامەکان دادەبەزن...</div></div>
+</div>
+
+<div id="radioBar" style="position:fixed;left:0;right:0;bottom:calc(var(--nav-h) + 190px + env(safe-area-inset-bottom));z-index:64;padding:0 10px;display:none">
+ <div style="max-width:560px;margin:0 auto;background:rgba(6,35,26,.96);border:1px solid rgba(232,200,90,.45);border-radius:16px;padding:8px 10px;display:flex;gap:8px;align-items:center">
+  <button id="radioBtn" style="width:42px;height:42px;border-radius:50%;border:0;background:linear-gradient(145deg,#f6dc83,#d7b43e);font-size:17px;cursor:pointer;flex:none">▶️</button>
+  <div style="flex:1;min-width:0"><b style="font-size:13px">📻 ڕادیۆ</b><div id="radioName" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">کەناڵێک هەڵبژێرە و گوێ بگرە لەکاتی چاتکردن</div></div>
+  <select id="radioSel" style="max-width:38%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);border-radius:10px;padding:8px;font:inherit;font-size:12px">
+   <option value="">کەناڵەکان…</option>
+  </select>
+ </div>
+</div>
+<audio id="radioAudio" preload="none"></audio>
+<button id="radioFab" aria-label="ڕادیۆ" style="position:fixed;left:12px;bottom:calc(var(--nav-h) + 130px + env(safe-area-inset-bottom));z-index:66;width:54px;height:54px;border-radius:50%;border:2px solid rgba(232,200,90,.7);background:linear-gradient(145deg,#0d3a2a,#06231a);font-size:24px;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.45)">📻</button>
+<div class="composer">
+  <div class="namebar"><input id="myName" maxlength="30" placeholder="ناوەکەت بنووسە (میوانیش دەتوانێت بنێرێت)"></div>
+  <div class="row">
+    <button class="icon-btn" id="imgBtn" aria-label="وێنە">🖼️</button>
+    <input type="file" id="imgInput" accept="image/*" hidden>
+    <textarea id="text" rows="1" maxlength="1000" placeholder="نامەکەت بنووسە..."></textarea>
+    <button class="icon-btn" id="micBtn" aria-label="دەنگ">🎙️</button>
+    <button class="send" id="sendBtn" aria-label="ناردن">➤</button>
+  </div>
+</div>
+
+<nav class="bottom" aria-label="Navigation">
+  <a href="./index.html"><span class="ico">🏠</span><span data-i18n="navHome">سەرەکی</span></a>
+  <a href="./page2.html"><span class="ico">📺</span><span>TV</span></a>
+  <a href="./page3.html" class="active"><span class="ico">💬</span><span data-i18n="navChat">چات</span></a>
+  <a href="./page4.html"><span class="ico">📚</span><span data-i18n="navStudy">پرسیار</span></a>
+  <a href="./page5.html"><span class="ico">🏆</span><span data-i18n="navExam">تاقیکردنەوە</span></a>
+</nav>
+
+<script>
+"use strict";
+const SB_URL="https://rydmtpqddicovtwtiteu.supabase.co",SB_KEY="sb_publishable_6-9eVVztrNVxmg-Iyh7RHw_kq6L4neR";
+const TEXT={
+ckb:{title:"💬 چاتی گەورە",public:"گشتی",rules:"📌 ئەمە چاتێکی گشتییە و هەموو کەس نامەکانت دەبینێت. ژمارەی تەلەفۆن و زانیاریی تایبەت مەنێرە. ڕێز لە یەکتر بگرن.",ad:"ڕیکلامی پینکراو",adText:"ڕیکلامەکەت لێرە لە سەرەوەی چاتەکە دەردەکەوێت — 10€/مانگ. بۆ داواکردن لە پەڕەی سەرەکییەوە پەیوەندی بکە.",tagGeneral:"گشتی",tagJobs:"💼 کار",tagHousing:"🏠 خانوو",tagHelp:"🤝 یارمەتی",tagPatente:"🚗 پرسیاری پاتەنتە",loading:"نامەکان دادەبەزن...",empty:"هێشتا نامە نییە. یەکەم کەس بە کە نامە دەنێرێت 👋",namePh:"ناوەکەت بنووسە (میوانیش دەتوانێت بنێرێت)",textPh:"نامەکەت بنووسە...",guest:"میوان",navHome:"سەرەکی",navChat:"چات",navStudy:"پرسیار",navExam:"تاقیکردنەوە"},
+kmr:{title:"💬 چاتا مەزن",public:"گشتی",rules:"📌 ئەڤە چاتەکا گشتییە و هەمی کەس نامەیێن تە دبینن. ژمارا تەلەفۆنێ و زانیاریێن تایبەت مەهنێرە. ڕێزێ ل ئێکدو بگرن.",ad:"ڕیکلاما پینکری",adText:"ڕیکلاما تە ل ڤێرێ ل سەرێ چاتێ دەردکەڤیت — 10€/هەیڤ. بۆ داخوازکرنێ ژ پەڕێ سەرەکی پەیوەندیێ بکە.",tagGeneral:"گشتی",tagJobs:"💼 کار",tagHousing:"🏠 خانوو",tagHelp:"🤝 هاریکاری",tagPatente:"🚗 پرسیارا پاتەنتێ",loading:"نامە دهێنە دابەزاندن...",empty:"هێشتا نامە نینن. یێ ئێکێ بە کو نامەیێ دهنێریت 👋",namePh:"ناڤێ خۆ بنڤیسە (میڤان ژی دشێت بهنێریت)",textPh:"نامەیا خۆ بنڤیسە...",guest:"میڤان",navHome:"سەرەکی",navChat:"چات",navStudy:"پرسیار",navExam:"تاقیکرن"},
+ar:{title:"💬 الدردشة الكبيرة",public:"عام",rules:"📌 هذه دردشة عامة والجميع يرى رسائلك. لا ترسل رقم هاتفك أو معلوماتك الخاصة. احترموا بعضكم.",ad:"إعلان مثبّت",adText:"إعلانك يظهر هنا في أعلى الدردشة — 10€/شهر. للطلب تواصل من الصفحة الرئيسية.",tagGeneral:"عام",tagJobs:"💼 عمل",tagHousing:"🏠 سكن",tagHelp:"🤝 مساعدة",tagPatente:"🚗 سؤال رخصة",loading:"جارٍ تحميل الرسائل...",empty:"لا رسائل بعد. كن أول من يرسل 👋",namePh:"اكتب اسمك (الضيف يستطيع الإرسال)",textPh:"اكتب رسالتك...",guest:"ضيف",navHome:"الرئيسية",navChat:"الدردشة",navStudy:"الأسئلة",navExam:"الاختبار"},
+fa:{title:"💬 گفت‌وگوی بزرگ",public:"عمومی",rules:"📌 این یک گفت‌وگوی عمومی است و همه پیام‌هایت را می‌بینند. شماره تلفن و اطلاعات خصوصی نفرست. به هم احترام بگذارید.",ad:"تبلیغ سنجاق‌شده",adText:"تبلیغ شما اینجا بالای گفت‌وگو دیده می‌شود — 10€/ماه. برای سفارش از صفحه اصلی تماس بگیرید.",tagGeneral:"عمومی",tagJobs:"💼 کار",tagHousing:"🏠 خانه",tagHelp:"🤝 کمک",tagPatente:"🚗 پرسش گواهینامه",loading:"پیام‌ها در حال بارگیری...",empty:"هنوز پیامی نیست. اولین نفر باش 👋",namePh:"نامت را بنویس (مهمان هم می‌تواند بفرستد)",textPh:"پیامت را بنویس...",guest:"مهمان",navHome:"اصلی",navChat:"گفت‌وگو",navStudy:"پرسش‌ها",navExam:"آزمون"},
+it:{title:"💬 Chat grande",public:"Pubblica",rules:"📌 Questa è una chat pubblica: tutti vedono i tuoi messaggi. Non inviare numero di telefono o dati privati. Rispettatevi.",ad:"Pubblicità fissata",adText:"La tua pubblicità appare qui in cima alla chat — 10€/mese. Per ordinarla contattaci dalla home.",tagGeneral:"Generale",tagJobs:"💼 Lavoro",tagHousing:"🏠 Casa",tagHelp:"🤝 Aiuto",tagPatente:"🚗 Domanda patente",loading:"Caricamento messaggi...",empty:"Ancora nessun messaggio. Sii il primo 👋",namePh:"Il tuo nome (anche gli ospiti possono scrivere)",textPh:"Scrivi un messaggio...",guest:"Ospite",navHome:"Home",navChat:"Chat",navStudy:"Domande",navExam:"Esame"},
+en:{title:"💬 Big chat",public:"Public",rules:"📌 This is a public chat: everyone sees your messages. Do not send your phone number or private details. Respect each other.",ad:"Pinned ad",adText:"Your ad appears here at the top of the chat — 10€/month. Order it from the home page.",tagGeneral:"General",tagJobs:"💼 Jobs",tagHousing:"🏠 Housing",tagHelp:"🤝 Help",tagPatente:"🚗 Patente question",loading:"Loading messages...",empty:"No messages yet. Be the first 👋",namePh:"Your name (guests can post too)",textPh:"Write a message...",guest:"Guest",navHome:"Home",navChat:"Chat",navStudy:"Questions",navExam:"Exam"},
+tr:{title:"💬 Büyük sohbet",public:"Herkese açık",rules:"📌 Bu herkese açık bir sohbet: herkes mesajlarını görür. Telefon numaranı veya özel bilgilerini gönderme. Birbirinize saygı gösterin.",ad:"Sabitlenmiş reklam",adText:"Reklamın burada, sohbetin üstünde görünür — 10€/ay. Sipariş için ana sayfadan iletişime geç.",tagGeneral:"Genel",tagJobs:"💼 İş",tagHousing:"🏠 Ev",tagHelp:"🤝 Yardım",tagPatente:"🚗 Ehliyet sorusu",loading:"Mesajlar yükleniyor...",empty:"Henüz mesaj yok. İlk sen ol 👋",namePh:"Adın (misafirler de yazabilir)",textPh:"Mesaj yaz...",guest:"Misafir",navHome:"Ana sayfa",navChat:"Sohbet",navStudy:"Sorular",navExam:"Sınav"},
+de:{title:"💬 Großer Chat",public:"Öffentlich",rules:"📌 Das ist ein öffentlicher Chat: Alle sehen deine Nachrichten. Sende keine Telefonnummer oder privaten Daten. Respektiert einander.",ad:"Angeheftete Werbung",adText:"Deine Werbung erscheint hier oben im Chat — 10€/Monat. Bestelle sie über die Startseite.",tagGeneral:"Allgemein",tagJobs:"💼 Arbeit",tagHousing:"🏠 Wohnen",tagHelp:"🤝 Hilfe",tagPatente:"🚗 Führerschein-Frage",loading:"Nachrichten werden geladen...",empty:"Noch keine Nachrichten. Sei der Erste 👋",namePh:"Dein Name (Gäste können auch schreiben)",textPh:"Nachricht schreiben...",guest:"Gast",navHome:"Start",navChat:"Chat",navStudy:"Fragen",navExam:"Prüfung"}
+};
+let lang=localStorage.getItem("kp_lang")||"ckb"; if(!TEXT[lang])lang="ckb";
+const $=id=>document.getElementById(id);
+const t=k=>TEXT[lang][k]||TEXT.ckb[k]||k;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.documentElement.dir=(["it","en","tr","de"].includes(lang))?"ltr":"rtl";
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n);if(v)el.textContent=v;});
+  $("myName").placeholder=t("namePh");$("text").placeholder=t("textPh");
+  document.querySelectorAll("[data-lang]").forEach(b=>{
+    b.classList.toggle("active",b.dataset.lang===lang);
+    b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem("kp_lang",lang);applyLang();render();};
+  });
+}
+let senderId=localStorage.getItem("kp_sender_id");
+if(!senderId){senderId="g"+Math.random().toString(36).slice(2,12);localStorage.setItem("kp_sender_id",senderId);}
+$("myName").value=localStorage.getItem("kp_chat_name")||"";
+$("myName").onchange=e=>localStorage.setItem("kp_chat_name",e.target.value.trim());
+let messages=[],tag="general",lastSend=0;
+const headers={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"};
+async function load(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/kp_community_messages?select=*&order=created_at.desc&limit=50`,{headers});
+    if(!r.ok)throw 0;
+    messages=(await r.json()).reverse();
+  }catch(e){messages=messages.length?messages:[];}
+  render(true);
+}
+function render(scroll){
+  const box=$("messages");
+  const list=messages.filter(m=>tag==="general"||(m.room||"general")===tag||m.room==="general"&&tag==="general");
+  if(!list.length){box.innerHTML=`<div class="status">${esc(t("empty"))}</div>`;return;}
+  box.innerHTML=list.map(m=>{
+    const mine=m.sender_id===senderId;
+    const name=m.name||t("guest");
+    let body="";
+    if(m.kind==="image"&&m.image_url)body=`<img loading="lazy" src="${esc(m.image_url)}" alt="">`;
+    else if(m.kind==="voice"&&m.audio_url)body=`<audio controls src="${esc(m.audio_url)}"></audio>`;
+    else body=esc(m.text||"");
+    const when=m.created_at?new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}):(m.time||"");
+    return `<div class="msg${mine?" mine":""}"><div class="avatar">${esc(name.trim().charAt(0)||"؟")}</div>
+      <div class="bubble"><div class="who">${esc(name)}</div><div>${body}</div>
+      <div class="when">${esc(when)}</div></div></div>`;
+  }).join("");
+  if(scroll)window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"});
+}
+async function send(payload){
+  const now=Date.now();
+  if(now-lastSend<3000)return; lastSend=now;
+  const name=$("myName").value.trim()||t("guest");
+  localStorage.setItem("kp_chat_name",name);
+  const row={room:tag,name,city:"",text:payload.text||"",time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),
+    sender_id:senderId,kind:payload.kind||"text",duration:payload.duration??null,image_id:null};
+  messages.push({...row,created_at:new Date().toISOString(),image_url:payload.image_url||null,audio_url:payload.audio_url||null});
+  render(true);
+  try{await fetch(`${SB_URL}/rest/v1/kp_community_messages`,{method:"POST",headers:{...headers,Prefer:"return=minimal"},body:JSON.stringify(row)});}catch(e){}
+}
+$("sendBtn").onclick=()=>{
+  const v=$("text").value.trim(); if(!v)return;
+  $("text").value="";send({text:v});
+};
+$("text").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();$("sendBtn").click();}});
+$("tags").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+  tag=b.dataset.tag;
+  $("tags").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
+  render(false);
+});
+$("imgBtn").onclick=()=>$("imgInput").click();
+$("imgInput").onchange=e=>{
+  const f=e.target.files[0]; if(!f)return;
+  const img=new Image();
+  img.onload=()=>{
+    const scale=Math.min(1,900/img.width);
+    const c=document.createElement("canvas");
+    c.width=img.width*scale;c.height=img.height*scale;
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    send({kind:"image",image_url:c.toDataURL("image/jpeg",.72)});
+    URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(f);
+  e.target.value="";
+};
+let recorder=null,chunks=[],recStart=0;
+$("micBtn").onclick=async()=>{
+  if(recorder&&recorder.state==="recording"){recorder.stop();return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recorder=new MediaRecorder(stream);chunks=[];recStart=Date.now();
+    recorder.ondataavailable=e=>chunks.push(e.data);
+    recorder.onstop=()=>{
+      stream.getTracks().forEach(tr=>tr.stop());
+      $("micBtn").classList.remove("rec");$("micBtn").textContent="🎙️";
+      const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});
+      const dur=Math.round((Date.now()-recStart)/1000);
+      if(dur>=1)send({kind:"voice",duration:dur,audio_url:URL.createObjectURL(blob)});
+    };
+    recorder.start();
+    $("micBtn").classList.add("rec");$("micBtn").textContent="⏹️";
+    setTimeout(()=>{if(recorder&&recorder.state==="recording")recorder.stop();},120000);
+  }catch(e){alert("🎙️");}
+};
+applyLang();load();
+setInterval(load,8000);
+</script>
+<script>
+(function(){
+const sel=document.getElementById("radioSel"),btn=document.getElementById("radioBtn"),
+audio=document.getElementById("radioAudio"),name=document.getElementById("radioName");
+let playing=false;
+async function load(country,label){
+ try{
+  const r=await fetch(country.startsWith("http")?country:"https://de1.api.radio-browser.info/json/stations/bycountry/"+encodeURIComponent(country)+"?order=clickcount&reverse=true&limit=60&hidebroken=true");
+  const list=await r.json();
+  list.filter(s=>s.url_resolved&&s.url_resolved.startsWith("https")).slice(0,10).forEach(s=>{
+    const o=document.createElement("option");o.value=s.url_resolved;o.textContent=label+" "+s.name.trim().slice(0,28);sel.appendChild(o);});
+ }catch(e){}
+}
+load("https://de1.api.radio-browser.info/json/stations/bylanguage/kurdish?order=clickcount&reverse=true&limit=60&hidebroken=true","☀️ کوردی");
+load("https://de1.api.radio-browser.info/json/stations/byname/kiss%20kiss?order=clickcount&reverse=true&limit=20&hidebroken=true","🇮🇹 Kiss Kiss");
+load("Italy","🇮🇹");load("Turkey","🇹🇷");load("Iran","🇮🇷 فارسی");
+document.getElementById("radioFab").onclick=()=>{const bar=document.getElementById("radioBar");bar.style.display=bar.style.display==="none"?"block":"none";};
+sel.onchange=()=>{if(sel.value){audio.src=sel.value;name.textContent=sel.options[sel.selectedIndex].textContent;audio.play().catch(()=>{});playing=true;btn.textContent="⏸️";document.getElementById("radioBar").style.display="none";}};
+btn.onclick=()=>{
+ if(!audio.src){name.textContent="سەرەتا کەناڵێک هەڵبژێرە 👆";sel.focus();return;}
+ if(playing){audio.pause();playing=false;btn.textContent="▶️";}
+ else{audio.play().catch(()=>{});playing=true;btn.textContent="⏸️";}
+};
+audio.onerror=()=>{name.textContent="ئەم کەناڵە ئێستا کار ناکات، یەکێکی تر هەڵبژێرە";playing=false;btn.textContent="▶️";};
+})();
+</script>
+<script>
+(function(){fetch("https://rydmtpqddicovtwtiteu.supabase.co/rest/v1/kp_site_settings?id=eq.1&select=value",{headers:{apikey:"sb_publishable_6-9eVVztrNVxmg-Iyh7RHw_kq6L4neR",Authorization:"Bearer sb_publishable_6-9eVVztrNVxmg-Iyh7RHw_kq6L4neR"}}).then(r=>r.ok?r.json():[]).then(d=>{const s=d[0]&&d[0].value;if(!s||!s.ads)return;const slot=document.querySelector("[data-ad-slot]");if(slot&&s.ads.pinned){const t=slot.querySelector("p")||slot;t.textContent=s.ads.pinned;}}).catch(()=>{});})();
+</script>
+</body>
+</html>
