@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>بەڕێوەبەر — KURDISTAN PATENTE DI GUIDA</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#06231a">
+<style>
+:root{--bg:#04150f;--bg2:#06231a;--card:rgba(255,255,255,.055);--line:rgba(255,255,255,.11);
+--text:#f4f7f2;--muted:#a9bcae;--gold:#e8c85a}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:var(--text);
+background:radial-gradient(900px 480px at 85% -80px,rgba(232,200,90,.16),transparent 60%),
+linear-gradient(180deg,var(--bg2),var(--bg) 340px);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:20px 16px 110px}
+h1{font-size:26px;margin:6px 0 4px}
+.sub{color:var(--muted);line-height:1.9;font-size:14px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:22px;padding:19px;margin-top:16px}
+.card h3{margin:0 0 13px;font-size:18px}
+label{display:block;font-size:13px;font-weight:800;color:var(--muted);margin:13px 0 6px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);
+border-radius:14px;padding:13px 14px;font:inherit;font-size:15px;outline:none}
+input:focus,textarea:focus{border-color:rgba(232,200,90,.6)}
+.btn{width:100%;margin-top:16px;border:0;border-radius:16px;padding:15px;font:inherit;font-size:16px;
+font-weight:950;background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;cursor:pointer}
+.btn.ghost{background:rgba(255,255,255,.08);color:var(--text);border:1px solid var(--line)}
+.btn.danger{background:linear-gradient(145deg,#e05252,#b52b2b);color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.photo{width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid rgba(232,200,90,.6);
+background:rgba(255,255,255,.08);display:block}
+.msg{border:1px solid var(--line);border-radius:15px;padding:12px 14px;margin-top:10px;line-height:1.85;font-size:14px}
+.msg .who{color:var(--gold);font-weight:900;font-size:12.5px}
+.msg button{float:left;border:0;border-radius:10px;padding:7px 12px;background:rgba(224,82,82,.2);
+color:#ffb3b3;font:inherit;font-weight:850;cursor:pointer}
+.note{border:1px solid rgba(232,200,90,.4);background:rgba(232,200,90,.09);border-radius:16px;
+padding:13px 15px;line-height:1.95;font-size:13.5px;margin-top:14px}
+#panel{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0d3a2a;color:#fff;
+border:1px solid rgba(232,200,90,.6);border-radius:999px;padding:12px 20px;font-weight:850;display:none;z-index:99}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a id="backHome" href="./index.html" style="display:inline-block;margin-bottom:10px;background:linear-gradient(145deg,#f6dc83,#d7b43e);color:#173323;font-weight:950;text-decoration:none;border-radius:14px;padding:12px 18px">🏠 گەڕانەوە بۆ ئەپەکە</a>
+<h1>🔐 بەشی بەڕێوەبەر</h1>
+<p class="sub">تەنها بۆ خاوەنی ئەپەکە. ئەم پەڕەیە لە هیچ مینوویەکدا نابینرێت.</p>
+
+<div class="card" id="loginCard">
+  <h3>چوونەژوورەوە</h3>
+  <label>ئیمەیڵ</label><input id="email" type="email" autocomplete="username" dir="ltr">
+  <label>پاسۆرد</label><input id="password" type="password" autocomplete="current-password" dir="ltr">
+  <button class="btn" id="loginBtn">چوونەژوورەوە</button>
+  <div class="note">ئەگەر هێشتا هەژماری بەڕێوەبەرت نییە، لە Supabase لە بەشی Authentication هەژمارێک بە ئیمەیڵەکەت دروست بکە. دواتر تەنها ئەو هەژمارە دەتوانێت لێرە بچێتە ژوورەوە.</div>
+</div>
+
+<div id="panel">
+<div class="card">
+  <h3>📊 سەردانیکەران</h3>
+  <div class="row">
+    <div><label>ئەمڕۆ</label><input id="visToday" readonly value="…"></div>
+    <div><label>دوایین ٧ ڕۆژ</label><input id="visWeek" readonly value="…"></div>
+    <div><label>کۆی گشتی</label><input id="visTotal" readonly value="…"></div>
+    <div><label>🟢 ئێستا ئۆنلاین</label><input id="visOnline" readonly value="…"></div>
+    <div><label>نامەکانی چات</label><input id="chatTotal" readonly value="…"></div>
+  </div>
+  <button class="btn ghost" id="refreshStats">نوێکردنەوە</button>
+</div>
+
+<div class="card">
+  <h3>👤 پرۆفایلەکەم</h3>
+  <img class="photo" id="photoPreview" alt="">
+  <label>وێنەی پرۆفایل</label><input id="photoInput" type="file" accept="image/*">
+  <label>ناو</label><input id="profileName" value="ئیسماعیل ڕەسووڵ">
+  <label>لینکی فەیسبووک</label><input id="facebook" dir="ltr" placeholder="https://facebook.com/...">
+  <label>ژمارەی واتسئاپ (بە کۆدی وڵاتەوە)</label><input id="whatsapp" dir="ltr">
+  <button class="btn" data-save="profile">پاشەکەوتکردن</button>
+</div>
+
+<div class="card">
+  <h3>💶 نرخەکانی ڕیکلام (€/مانگ)</h3>
+  <div class="row">
+    <div><label>ڕیکلامی گەڕۆک</label><input id="priceRotating" type="number" value="15"></div>
+    <div><label>ڕیکلامی ڤیدیۆیی</label><input id="priceVideo" type="number" value="25"></div>
+    <div><label>نامەی پینکراو</label><input id="pricePinned" type="number" value="10"></div>
+    <div><label>هەر سێکە پێکەوە</label><input id="priceBundle" type="number" value="40"></div>
+  </div>
+  <button class="btn" data-save="prices">پاشەکەوتکردن</button>
+</div>
+
+<div class="card">
+  <h3>📣 ڕیکلامەکان</h3>
+  <label>ڕیکلامی سەرەکی (پەڕەی یەکەم)</label><textarea id="adMain" rows="2" placeholder="دەقی ڕیکلامەکە..."></textarea>
+  <label>لینکی ڕیکلامی سەرەکی</label><input id="adMainLink" dir="ltr">
+  <label>وێنەی ڕیکلام (ئەپلۆد بکە)</label><input id="adImageInput" type="file" accept="image/*"><img id="adImagePreview" style="width:100%;border-radius:14px;margin-top:8px;display:none">
+  <label>ڤیدیۆی ڕیکلام (ئەپلۆد بکە — ١ تا ٢ دەقە، تا ٥٠ مێگابایت)</label><input id="adVideoInput" type="file" accept="video/*"><video id="adVideoPreview" controls style="width:100%;border-radius:14px;margin-top:8px;display:none"></video>
+  <label>یان لینکی ڤیدیۆی ڕیکلام (TV)</label><input id="adVideoLink" dir="ltr" placeholder="لینکی ڤیدیۆکە">
+  <label>نامەی پینکراوی چات</label><textarea id="adPinned" rows="2"></textarea>
+  <button class="btn" data-save="ads">پاشەکەوتکردن</button>
+</div>
+
+<div class="card">
+  <h3>💬 بەڕێوەبردنی چات</h3>
+  <p class="sub">دوایین نامەکان. نامە خراپەکان بسڕەوە.</p>
+  <div id="chatList"></div>
+  <button class="btn ghost" id="refreshChat">نوێکردنەوە</button>
+</div>
+
+<div class="card">
+  <h3>📺 کەناڵەکان</h3>
+  <p class="sub">کەناڵەکان لە فایلی <b dir="ltr">channels.m3u</b>ـەوە دەخوێنرێنەوە. بۆ زیادکردن یان لابردنی کەناڵ، ئەو فایلە نوێ بکەرەوە لەسەر ماڵپەڕەکە.</p>
+</div>
+
+<button class="btn danger" id="logoutBtn">چوونەدەرەوە</button>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const SB_URL="https://rydmtpqddicovtwtiteu.supabase.co",SB_KEY="sb_publishable_6-9eVVztrNVxmg-Iyh7RHw_kq6L4neR";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let token=sessionStorage.getItem("kp_admin_token")||"";
+function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";setTimeout(()=>t.style.display="none",2600);}
+function headers(){return{apikey:SB_KEY,Authorization:"Bearer "+(token||SB_KEY),"Content-Type":"application/json"};}
+async function login(){
+  try{
+    const r=await fetch(`${SB_URL}/auth/v1/token?grant_type=password`,{method:"POST",
+      headers:{apikey:SB_KEY,"Content-Type":"application/json"},
+      body:JSON.stringify({email:$("email").value.trim(),password:$("password").value})});
+    const d=await r.json();
+    if(!r.ok||!d.access_token)throw 0;
+    token=d.access_token;sessionStorage.setItem("kp_admin_token",token);
+    showPanel();toast("✅ بەخێربێیت");
+  }catch(e){toast("❌ ئیمەیڵ یان پاسۆرد هەڵەیە");}
+}
+function showPanel(){$("loginCard").style.display="none";$("panel").style.display="block";loadSettings();loadStats();loadChat();}
+$("loginBtn").onclick=login;
+$("logoutBtn").onclick=()=>{token="";sessionStorage.removeItem("kp_admin_token");location.reload();};
+let photoData="",adImageData="",adVideoData="";
+document.getElementById("adVideoInput").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+if(f.size>50*1024*1024){toast("⚠️ ڤیدیۆکە زۆر گەورەیە — تا ٥٠ مێگابایت هەڵبژێرە");return;}
+toast("⏳ ڤیدیۆکە ئەپلۆد دەکرێت، چاوەڕێ بکە...");
+try{
+ const ext=(f.name.split(".").pop()||"mp4").toLowerCase();
+ const path="ad-video-"+Date.now()+"."+ext;
+ const r=await fetch(SB_URL+"/storage/v1/object/kp-ads/"+path,{method:"POST",
+  headers:{apikey:SB_KEY,Authorization:"Bearer "+token,"Content-Type":f.type||"video/mp4","x-upsert":"true"},body:f});
+ if(!r.ok)throw 0;
+ adVideoData=SB_URL+"/storage/v1/object/public/kp-ads/"+path;
+ const pv=document.getElementById("adVideoPreview");pv.src=adVideoData;pv.style.display="block";
+ toast("✅ ڤیدیۆکە ئەپلۆد کرا — ئێستا پاشەکەوتکردن دابگرە");
+}catch(err){toast("⚠️ ئەپلۆد نەکرا — سەرەتا کۆدی kp-ads لە Supabase لێبدە");}
+};r.readAsDataURL(f);};
+document.getElementById("adImageInput").onchange=e=>{const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{const c=document.createElement("canvas");const w=Math.min(900,img.width);c.width=w;c.height=Math.round(img.height*w/img.width);c.getContext("2d").drawImage(img,0,0,c.width,c.height);adImageData=c.toDataURL("image/jpeg",.75);const pv=document.getElementById("adImagePreview");pv.src=adImageData;pv.style.display="block";URL.revokeObjectURL(img.src);};img.src=URL.createObjectURL(f);};
+$("photoInput").onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const img=new Image();
+  img.onload=()=>{
+    const c=document.createElement("canvas");c.width=c.height=320;
+    const side=Math.min(img.width,img.height);
+    c.getContext("2d").drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,320,320);
+    photoData=c.toDataURL("image/jpeg",.8);
+    $("photoPreview").src=photoData;
+    URL.revokeObjectURL(img.src);
+  };
+  img.src=URL.createObjectURL(f);
+};
+function collect(){
+  return{profileName:$("profileName").value.trim(),photo:photoData,facebook:$("facebook").value.trim(),
+   whatsapp:$("whatsapp").value.trim(),
+   prices:{rotating:+$("priceRotating").value,video:+$("priceVideo").value,
+     pinned:+$("pricePinned").value,bundle:+$("priceBundle").value},
+   ads:{main:$("adMain").value.trim(),mainLink:$("adMainLink").value.trim(),
+     videoLink:$("adVideoLink").value.trim(),pinned:$("adPinned").value.trim(),image:adImageData,video:adVideoData}};
+}
+async function save(){
+  const settings=collect();
+  localStorage.setItem("kp_site_settings",JSON.stringify(settings));
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/kp_site_settings`,{method:"POST",
+      headers:{...headers(),Prefer:"resolution=merge-duplicates"},
+      body:JSON.stringify({id:1,value:settings})});
+    toast(r.ok?"✅ پاشەکەوت کرا و بڵاوکرایەوە":"⚠️ لەم ئامێرەدا پاشەکەوت کرا؛ خشتەی kp_site_settings لە Supabase دروست بکە");
+  }catch(e){toast("⚠️ لەم ئامێرەدا پاشەکەوت کرا");}
+}
+document.querySelectorAll("[data-save]").forEach(b=>b.onclick=save);
+async function loadSettings(){
+  let s=null;
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/kp_site_settings?id=eq.1&select=value`,{headers:headers()});
+    if(r.ok){const d=await r.json();s=d[0]?.value;}
+  }catch(e){}
+  if(!s)s=JSON.parse(localStorage.getItem("kp_site_settings")||"null");
+  if(!s)return;
+  $("profileName").value=s.profileName||"";$("facebook").value=s.facebook||"";
+  $("whatsapp").value=s.whatsapp||"";
+  if(s.photo){photoData=s.photo;$("photoPreview").src=s.photo;}
+  if(s.prices){$("priceRotating").value=s.prices.rotating;$("priceVideo").value=s.prices.video;
+    $("pricePinned").value=s.prices.pinned;$("priceBundle").value=s.prices.bundle;}
+  if(s.ads){$("adMain").value=s.ads.main||"";$("adMainLink").value=s.ads.mainLink||"";
+    $("adVideoLink").value=s.ads.videoLink||"";$("adPinned").value=s.ads.pinned||"";}
+}
+async function loadChat(){
+  try{
+    const r=await fetch(`${SB_URL}/rest/v1/kp_community_messages?select=*&order=created_at.desc&limit=30`,{headers:headers()});
+    const rows=r.ok?await r.json():[];
+    $("chatList").innerHTML=rows.length?rows.map(m=>`<div class="msg">
+      <button data-del="${esc(m.id)}">سڕینەوە</button>
+      <div class="who">${esc(m.name||"میوان")}</div><div>${esc(m.text||"["+(m.kind||"")+"]")}</div></div>`).join("")
+      :'<p class="sub">نامە نییە</p>';
+    document.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{
+      const r=await fetch(`${SB_URL}/rest/v1/kp_community_messages?id=eq.${encodeURIComponent(b.dataset.del)}`,
+        {method:"DELETE",headers:headers()});
+      toast(r.ok?"✅ سڕایەوە":"⚠️ نەسڕایەوە — مۆڵەتی سڕینەوە لە Supabase پێویستە");
+      loadChat();
+    });
+  }catch(e){$("chatList").innerHTML='<p class="sub">نامەکان دانەبەزین</p>';}
+}
+$("refreshChat").onclick=loadChat;
+if(token)showPanel();
+
+async function countRows(table,filter=""){
+  const r=await fetch(`${SB_URL}/rest/v1/${table}?select=id${filter}`,{headers:{...headers(),Prefer:"count=exact",Range:"0-0"}});
+  const cr=r.headers.get("content-range")||"";
+  const n=parseInt(cr.split("/")[1],10);
+  return Number.isFinite(n)?n:"—";
+}
+async function loadStats(){
+  try{
+    const today=new Date(); today.setHours(0,0,0,0);
+    const week=new Date(Date.now()-7*864e5);
+    document.getElementById("visToday").value=await countRows("kp_page_views",`&created_at=gte.${today.toISOString()}`);
+    document.getElementById("visWeek").value=await countRows("kp_page_views",`&created_at=gte.${week.toISOString()}`);
+    document.getElementById("visTotal").value=await countRows("kp_page_views");
+    document.getElementById("visOnline").value=await countRows("kp_presence",`&last_seen=gte.${new Date(Date.now()-120000).toISOString()}`);
+    document.getElementById("chatTotal").value=await countRows("kp_community_messages");
+  }catch(e){}
+}
+document.getElementById("refreshStats").onclick=loadStats;
+</script>
+<nav style="position:fixed;left:0;right:0;bottom:0;z-index:70;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(4,21,15,.96);border-top:1px solid rgba(255,255,255,.11)">
+<a href="./index.html" style="text-align:center;color:#f4f7f2;text-decoration:none;font-size:12px;font-weight:800;padding:6px 2px">🏠<br>سەرەکی</a>
+<a href="./page2.html" style="text-align:center;color:#f4f7f2;text-decoration:none;font-size:12px;font-weight:800;padding:6px 2px">📺<br>TV</a>
+<a href="./page3.html" style="text-align:center;color:#f4f7f2;text-decoration:none;font-size:12px;font-weight:800;padding:6px 2px">💬<br>چات</a>
+<a href="./page4.html" style="text-align:center;color:#f4f7f2;text-decoration:none;font-size:12px;font-weight:800;padding:6px 2px">📚<br>پرسیار</a>
+<a href="./page5.html" style="text-align:center;color:#f4f7f2;text-decoration:none;font-size:12px;font-weight:800;padding:6px 2px">🏆<br>تاقیکردنەوە</a></nav>
+</body>
+</html>
